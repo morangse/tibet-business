@@ -1,25 +1,42 @@
 ---
-import { NAV_ITEMS, SITE_CONFIG } from '../data/site';
+import { NAV_ITEMS, SITE_CONFIG, withBase, type NavKey } from '../data/site';
+
+interface Props {
+  activeNav?: NavKey;
+}
+
+const { activeNav = 'home' } = Astro.props;
 ---
 
 <header class="sticky top-0 z-40 bg-paper border-b border-ink">
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-4">
-    <a href="#top" class="flex items-center gap-2.5 text-ink hover:text-pepper transition-colors shrink-0">
+    <a href={withBase('/')} class="flex items-center gap-2.5 text-ink hover:text-pepper transition-colors shrink-0">
       <span class="font-serif font-bold text-base sm:text-lg tracking-tight">{SITE_CONFIG.brandName}</span>
       <span class="h-3.5 w-px bg-rule" aria-hidden="true"></span>
-      <span class="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">{SITE_CONFIG.brandEn}</span>
+      <span class="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase hidden sm:inline">
+        {SITE_CONFIG.brandEn}
+      </span>
     </a>
 
-    <nav aria-label="主导航" class="hidden md:flex items-center gap-7 lg:gap-9">
+    <nav aria-label="主导航" class="hidden md:flex items-center gap-6 lg:gap-8">
       {
-        NAV_ITEMS.map((item) => (
-          <a
-            href={item.href}
-            class="text-sm font-medium text-ink hover:text-pepper transition-colors whitespace-nowrap py-1"
-          >
-            {item.label}
-          </a>
-        ))
+        NAV_ITEMS.map((item) => {
+          const isActive = item.key === activeNav;
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'text-sm font-medium transition-colors whitespace-nowrap py-1 border-b-2',
+                isActive
+                  ? 'text-pepper border-pepper font-semibold'
+                  : 'text-ink border-transparent hover:text-pepper',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
       }
     </nav>
 
@@ -50,18 +67,26 @@ import { NAV_ITEMS, SITE_CONFIG } from '../data/site';
     aria-label="移动端页面导航"
     class="hidden md:hidden border-t border-rule bg-paper-alt"
   >
-    <div class="grid grid-cols-2 divide-x divide-y divide-rule border-b border-rule">
+    <div class="grid grid-cols-2 border-b border-rule">
       {
-        NAV_ITEMS.map((item, index) => (
-          <a
-            href={item.href}
-            data-mobile-nav-link
-            class="flex items-center justify-between px-4 py-3 text-sm font-medium text-ink hover:bg-paper transition-colors"
-          >
-            <span>{item.label}</span>
-            <span class="font-mono text-[11px] text-ink-muted tabular-nums">0{index + 1}</span>
-          </a>
-        ))
+        NAV_ITEMS.map((item, index) => {
+          const isActive = item.key === activeNav;
+          return (
+            <a
+              href={item.href}
+              data-mobile-nav-link
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'flex items-center justify-between px-4 py-3 text-sm border-b border-rule odd:border-r transition-colors',
+                isActive ? 'bg-paper text-pepper font-semibold' : 'text-ink hover:bg-paper font-medium',
+                index === NAV_ITEMS.length - 1 && NAV_ITEMS.length % 2 === 1 ? 'col-span-2 !border-r-0' : '',
+              ]}
+            >
+              <span>{item.label}</span>
+              <span class="font-mono text-[11px] text-ink-muted tabular-nums">0{index + 1}</span>
+            </a>
+          );
+        })
       }
     </div>
   </nav>

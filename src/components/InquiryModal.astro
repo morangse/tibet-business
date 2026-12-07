@@ -1,5 +1,7 @@
 ---
 import { SITE_CONFIG } from '../data/site';
+
+const [sunBoss, wangBoss] = SITE_CONFIG.contacts;
 ---
 
 <div
@@ -9,11 +11,10 @@ import { SITE_CONFIG } from '../data/site';
   aria-labelledby="inquiry-modal-title"
   class="hidden fixed inset-0 z-50 bg-ink/75 flex items-center justify-center p-4"
 >
-  <div class="w-full max-w-[440px] bg-paper border-2 border-ink rounded-none">
-    <!-- 顶部栏 -->
+  <div class="w-full max-w-[460px] bg-paper border-2 border-ink rounded-none max-h-[92vh] overflow-y-auto">
     <div class="px-5 py-3.5 border-b border-ink bg-paper-alt flex items-center justify-between gap-4">
       <h2 id="inquiry-modal-title" class="font-mono text-xs tracking-wider text-ink uppercase">
-        RUNMEI · 小程序查价与下单
+        RUNMEI · 小程序查价与人工核单
       </h2>
       <button
         type="button"
@@ -25,23 +26,21 @@ import { SITE_CONFIG } from '../data/site';
       </button>
     </div>
 
-    <!-- 当前查询货品提示 -->
     <div class="px-5 py-3 border-b border-rule bg-paper">
-      <p class="font-mono text-[11px] text-ink-muted">当前查询货品</p>
+      <p class="font-mono text-[11px] text-ink-muted">当前查询类目 / 货品</p>
       <p id="inquiry-item-name" class="mt-1 text-sm sm:text-[15px] font-semibold text-pepper leading-snug">
-        正在查询：全品类当日批发价与现货清单
+        正在查询：全品类现货清单与今日批发价
       </p>
     </div>
 
-    <!-- 小程序码与端别指引 -->
-    <div class="px-5 py-6 flex flex-col items-center text-center">
+    <div class="px-5 py-5 flex flex-col items-center text-center">
       <div class="p-2 border border-ink bg-white">
         <img
           src={SITE_CONFIG.miniprogramQr}
           alt={SITE_CONFIG.miniprogramName}
-          width="216"
-          height="216"
-          class="w-[196px] h-[196px] sm:w-[216px] sm:h-[216px] object-contain block"
+          width="208"
+          height="208"
+          class="w-[184px] h-[184px] sm:w-[208px] sm:h-[208px] object-contain block"
         />
       </div>
 
@@ -51,24 +50,32 @@ import { SITE_CONFIG } from '../data/site';
       <p class="block md:hidden mt-4 text-sm font-semibold text-ink leading-snug">
         微信内长按识别，浏览器打开请截图后微信扫一扫
       </p>
-      <p class="mt-1.5 text-xs text-ink-muted">{SITE_CONFIG.miniprogramName}</p>
-      <p class="copy-feedback hidden mt-2 text-xs font-mono text-pepper" role="status" aria-live="polite"></p>
-    </div>
+      <p class="mt-1 text-xs text-ink-muted">{SITE_CONFIG.miniprogramName}</p>
 
-    <!-- 底部一键操作 -->
-    <div class="border-t border-ink grid grid-cols-2 divide-x divide-ink">
       <button
         type="button"
         data-copy-wechat
-        class="min-h-[48px] px-3 py-2.5 bg-paper hover:bg-paper-alt text-xs sm:text-sm font-medium text-ink transition-colors rounded-none cursor-pointer"
+        class="mt-4 w-full min-h-[42px] px-3 py-2 border border-ink bg-paper hover:bg-paper-alt text-xs font-medium text-ink transition-colors rounded-none cursor-pointer"
       >
-        复制微信号 <span class="font-mono">({SITE_CONFIG.wechatId})</span>
+        复制老板微信号（<span class="font-mono">{SITE_CONFIG.wechatId}</span>）发送采购清单
       </button>
+      <p class="copy-feedback hidden mt-2 text-xs font-mono text-pepper" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="border-t border-ink grid grid-cols-2 divide-x divide-ink">
       <a
-        href={SITE_CONFIG.phoneHref}
-        class="min-h-[48px] px-3 py-2.5 bg-pepper hover:bg-pepper-hover text-xs sm:text-sm font-medium text-paper transition-colors flex items-center justify-center tabular-nums"
+        href={sunBoss.phoneHref}
+        class="min-h-[52px] px-3 py-2 bg-pepper hover:bg-pepper-hover text-paper transition-colors flex flex-col items-center justify-center text-center"
       >
-        拨号核价 {SITE_CONFIG.phoneDisplay}
+        <span class="text-xs font-semibold">{sunBoss.name}（大仓装车）</span>
+        <span class="font-mono text-[11px] tabular-nums mt-0.5">{sunBoss.phoneDisplay}</span>
+      </a>
+      <a
+        href={wangBoss.phoneHref}
+        class="min-h-[52px] px-3 py-2 bg-paper hover:bg-paper-alt text-ink transition-colors flex flex-col items-center justify-center text-center"
+      >
+        <span class="text-xs font-semibold">{wangBoss.name}（东嘎门面）</span>
+        <span class="font-mono text-[11px] tabular-nums mt-0.5">{wangBoss.phoneDisplay}</span>
       </a>
     </div>
   </div>

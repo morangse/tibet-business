@@ -1,248 +1,158 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import CategoryShowcase from '../components/CategoryShowcase.astro';
 import BrandAndSpecialties from '../components/BrandAndSpecialties.astro';
-import CatalogSpecSheet from '../components/CatalogSpecSheet.astro';
+import ServiceScenarios from '../components/ServiceScenarios.astro';
+import AboutPreview from '../components/AboutPreview.astro';
 import WarehouseGallery from '../components/WarehouseGallery.astro';
-import LogisticsAndFaq from '../components/LogisticsAndFaq.astro';
-import Footer from '../components/Footer.astro';
-import InquiryModal from '../components/InquiryModal.astro';
-import { SITE_CONFIG } from '../data/site';
+import FaqList from '../components/FaqList.astro';
+import {
+  DELIVERY_MODES,
+  FAQ_ITEMS,
+  LOGISTICS_REGIONS,
+  SITE_CONFIG,
+  withBase,
+} from '../data/site';
+import { GUIDE_ARTICLES, getGuideUrl } from '../data/guides';
+
+const homeFaqItems = FAQ_ITEMS.slice(0, 4);
+
+const faqPageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_ITEMS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
 ---
 
-<Layout>
-  <Header />
-  <main>
-    <Hero />
-    <BrandAndSpecialties />
-    <CatalogSpecSheet />
-    <WarehouseGallery />
-    <LogisticsAndFaq />
-  </main>
-  <Footer />
-  <InquiryModal />
+<Layout
+  title={SITE_CONFIG.title}
+  description={SITE_CONFIG.description}
+  activeNav="home"
+  extraJsonLd={[faqPageJsonLd]}
+>
+  <Hero />
+  <CategoryShowcase compact={true} />
+  <BrandAndSpecialties />
+  <ServiceScenarios />
+  <AboutPreview />
+  <WarehouseGallery mode="featured" />
+
+  <!-- 自提、周边近距离配送与拉萨物流摘要条 -->
+  <section aria-label="自提、周边配送与拉萨物流" class="border-b border-ink bg-paper-alt">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-ink">
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+            DELIVERY &amp; LOGISTICS / 自提与拉萨物流
+          </p>
+          <h2 class="mt-1.5 font-serif font-bold text-2xl sm:text-[1.875rem] tracking-tight text-ink">
+            双点自提、周边近距离配送与拉萨各大物流
+          </h2>
+        </div>
+        <a
+          href={withBase('/delivery/')}
+          class="self-start md:self-auto px-4 py-2.5 border border-ink bg-paper hover:bg-ink hover:text-paper text-xs sm:text-sm font-medium text-ink transition-colors rounded-none whitespace-nowrap"
+        >
+          查看完整配送与地市物流表 →
+        </a>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 border-t border-l border-ink bg-paper">
+        {
+          DELIVERY_MODES.map((mode) => (
+            <div class="border-r border-b border-ink p-5 sm:p-6 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-baseline gap-2.5 pb-3 border-b border-rule">
+                  <span class="font-mono text-xs font-semibold text-pepper tabular-nums">{mode.step}</span>
+                  <h3 class="font-serif font-bold text-lg text-ink">{mode.title}</h3>
+                </div>
+                <p class="mt-3 text-xs sm:text-[13px] font-medium text-ink leading-relaxed">{mode.summary}</p>
+                <ul class="mt-2.5 space-y-1.5 text-xs text-ink-muted leading-relaxed">
+                  {mode.details.map((line) => <li>{line}</li>)}
+                </ul>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-6 border border-ink bg-paper grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-rule">
+        {
+          LOGISTICS_REGIONS.map((item) => (
+            <div class="p-4">
+              <p class="font-mono text-[10px] text-pepper tabular-nums">{item.code}</p>
+              <p class="mt-1 text-sm font-semibold text-ink">{item.region}</p>
+              <p class="mt-1 text-[11px] text-ink-muted">{item.method}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 采购指南与选品参考短文 -->
+  <section aria-label="采购指南与选品参考" class="border-b border-ink bg-paper">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-ink">
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+            PROCUREMENT GUIDES / 餐饮选品与配货指南
+          </p>
+          <h2 class="mt-1.5 font-serif font-bold text-2xl sm:text-[1.875rem] tracking-tight text-ink">
+            实用配货参考与采购问答文章
+          </h2>
+        </div>
+        <a
+          href={withBase('/guides/')}
+          class="self-start md:self-auto px-4 py-2.5 border border-ink bg-paper hover:bg-ink hover:text-paper text-xs sm:text-sm font-medium text-ink transition-colors rounded-none whitespace-nowrap"
+        >
+          查看全部采购指南 →
+        </a>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 border-t border-l border-ink">
+        {
+          GUIDE_ARTICLES.map((guide) => (
+            <article class="border-r border-b border-ink p-5 sm:p-6 bg-paper hover:bg-paper-alt/60 transition-colors flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="font-mono text-pepper tabular-nums">
+                    {guide.code} · {guide.category}
+                  </span>
+                  <span class="font-mono text-[11px] text-ink-muted tabular-nums">{guide.readingTime}</span>
+                </div>
+                <h3 class="mt-2.5 font-serif font-bold text-lg sm:text-xl text-ink leading-snug">
+                  <a href={getGuideUrl(guide.slug)} class="hover:text-pepper transition-colors">
+                    {guide.title}
+                  </a>
+                </h3>
+                <p class="mt-2.5 text-xs sm:text-[13px] text-ink-muted leading-relaxed">
+                  {guide.summary}
+                </p>
+              </div>
+              <div class="pt-3 border-t border-rule flex items-center justify-between text-xs">
+                <span class="font-mono text-[11px] text-ink-muted tabular-nums">{guide.publishedAt}</span>
+                <a
+                  href={getGuideUrl(guide.slug)}
+                  class="font-medium text-ink hover:text-pepper transition-colors"
+                >
+                  阅读全文 →
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <FaqList items={homeFaqItems} showMoreLink={true} />
 </Layout>
-
-<script define:vars={{ wechatId: SITE_CONFIG.wechatId }}>
-  (() => {
-    const mobileToggle = document.getElementById('mobile-menu-toggle');
-    const mobileNav = document.getElementById('mobile-nav');
-
-    if (mobileToggle && mobileNav) {
-      mobileToggle.addEventListener('click', () => {
-        const isOpen = !mobileNav.classList.contains('hidden');
-        mobileNav.classList.toggle('hidden', isOpen);
-        mobileToggle.setAttribute('aria-expanded', String(!isOpen));
-      });
-
-      mobileNav.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
-        link.addEventListener('click', () => {
-          mobileNav.classList.add('hidden');
-          mobileToggle.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
-
-    // 商品目录分类与关键词筛选
-    const categoryButtons = Array.from(document.querySelectorAll('[data-category-btn]'));
-    const catalogRows = Array.from(document.querySelectorAll('.catalog-row'));
-    const searchInput = document.getElementById('catalog-search');
-    const activeLabelEl = document.getElementById('catalog-active-label');
-    const countEl = document.getElementById('catalog-count');
-    const emptyEl = document.getElementById('catalog-empty');
-    const resetBtn = document.getElementById('catalog-reset');
-
-    let currentCategory = 'all';
-    let currentQuery = '';
-
-    const activeClasses = [
-      'bg-paper',
-      'text-ink',
-      'font-semibold',
-      'border-b-pepper',
-      'lg:border-l-pepper',
-    ];
-    const inactiveClasses = [
-      'bg-transparent',
-      'text-ink-muted',
-      'border-b-transparent',
-      'lg:border-l-transparent',
-    ];
-
-    function applyCatalogFilter() {
-      let visibleCount = 0;
-      const query = currentQuery.trim().toLowerCase();
-
-      for (const row of catalogRows) {
-        const rowCat = row.getAttribute('data-category') || '';
-        const rowSearch = row.getAttribute('data-search') || '';
-        const matchCat = currentCategory === 'all' || rowCat === currentCategory;
-        const matchQuery = !query || rowSearch.includes(query);
-        const visible = matchCat && matchQuery;
-
-        row.classList.toggle('hidden', !visible);
-        if (visible) visibleCount += 1;
-      }
-
-      if (countEl) countEl.textContent = String(visibleCount);
-      if (emptyEl) emptyEl.classList.toggle('hidden', visibleCount > 0);
-    }
-
-    function selectCategory(catId) {
-      currentCategory = catId;
-      for (const btn of categoryButtons) {
-        const isMatch = btn.getAttribute('data-category') === catId;
-        btn.setAttribute('aria-selected', String(isMatch));
-        if (isMatch) {
-          btn.classList.remove(...inactiveClasses);
-          btn.classList.add(...activeClasses);
-          if (activeLabelEl) {
-            activeLabelEl.textContent = btn.getAttribute('data-label') || '全部品类';
-          }
-        } else {
-          btn.classList.remove(...activeClasses);
-          btn.classList.add(...inactiveClasses);
-        }
-      }
-      applyCatalogFilter();
-    }
-
-    for (const btn of categoryButtons) {
-      btn.addEventListener('click', () => {
-        const catId = btn.getAttribute('data-category') || 'all';
-        selectCategory(catId);
-      });
-    }
-
-    if (searchInput instanceof HTMLInputElement) {
-      searchInput.addEventListener('input', () => {
-        currentQuery = searchInput.value;
-        applyCatalogFilter();
-      });
-    }
-
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        currentQuery = '';
-        if (searchInput instanceof HTMLInputElement) searchInput.value = '';
-        selectCategory('all');
-      });
-    }
-
-    // FAQ 手风琴交互
-    const faqButtons = Array.from(document.querySelectorAll('[data-faq-toggle]'));
-    for (const btn of faqButtons) {
-      btn.addEventListener('click', () => {
-        const expanded = btn.getAttribute('aria-expanded') === 'true';
-        const panelId = btn.getAttribute('aria-controls');
-        const panel = panelId ? document.getElementById(panelId) : null;
-        const icon = btn.querySelector('[data-faq-icon]');
-
-        btn.setAttribute('aria-expanded', String(!expanded));
-        if (panel) panel.classList.toggle('hidden', expanded);
-        if (icon) icon.textContent = expanded ? '+' : '−';
-      });
-    }
-
-    // 小程序查价弹窗逻辑
-    const modal = document.getElementById('inquiry-modal');
-    const modalClose = document.getElementById('inquiry-modal-close');
-    const itemNameEl = document.getElementById('inquiry-item-name');
-    let lastTriggerEl = null;
-
-    function openInquiryModal(itemText, triggerEl) {
-      if (!modal) return;
-      lastTriggerEl = triggerEl instanceof HTMLElement ? triggerEl : null;
-      if (itemNameEl) {
-        itemNameEl.textContent =
-          itemText && itemText.trim().length > 0
-            ? `正在查询：${itemText.trim()}`
-            : '正在查询：全品类当日批发价与现货清单';
-      }
-      modal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      if (modalClose instanceof HTMLElement) {
-        modalClose.focus();
-      }
-    }
-
-    function closeInquiryModal() {
-      if (!modal || modal.classList.contains('hidden')) return;
-      modal.classList.add('hidden');
-      document.body.style.overflow = '';
-      if (lastTriggerEl) {
-        lastTriggerEl.focus();
-        lastTriggerEl = null;
-      }
-    }
-
-    document.addEventListener('click', (event) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-
-      const openBtn = target.closest('[data-open-inquiry]');
-      if (openBtn) {
-        const item = openBtn.getAttribute('data-inquiry-item') || '';
-        openInquiryModal(item, openBtn);
-        return;
-      }
-
-      if (target === modal || target.closest('#inquiry-modal-close')) {
-        closeInquiryModal();
-      }
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        closeInquiryModal();
-      }
-    });
-
-    // 复制微信号（支持 Clipboard API 与降级兼容）
-    const copyFeedbackEls = Array.from(document.querySelectorAll('.copy-feedback'));
-
-    async function copyWechat() {
-      let copied = false;
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(wechatId);
-          copied = true;
-        } catch {
-          copied = false;
-        }
-      }
-
-      if (!copied) {
-        const textarea = document.createElement('textarea');
-        textarea.value = wechatId;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.select();
-        try {
-          copied = document.execCommand('copy');
-        } catch {
-          copied = false;
-        }
-        document.body.removeChild(textarea);
-      }
-
-      const msg = copied
-        ? `已复制微信号：${wechatId}，可直接打开微信添加核价`
-        : `微信号：${wechatId}（请手动长按复制添加）`;
-
-      for (const el of copyFeedbackEls) {
-        el.textContent = msg;
-        el.classList.remove('hidden');
-      }
-    }
-
-    document.querySelectorAll('[data-copy-wechat]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        copyWechat();
-      });
-    });
-  })();
-</script>

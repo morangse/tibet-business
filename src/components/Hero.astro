@@ -1,20 +1,20 @@
 ---
-import { HERO_DATA, SITE_CONFIG } from '../data/site';
+import { FACT_METRICS, HERO_DATA, SITE_CONFIG, withBase } from '../data/site';
 ---
 
-<section aria-label="堆龙大仓现货概览" class="border-b border-ink">
+<section aria-label="堆龙润美十二年大仓概览" class="border-b border-ink">
   <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
-    <!-- 左侧：标题、事实说明、核心转化按钮与交易规矩明细 -->
+    <!-- 左侧：标题、事实说明、核心按钮与双址摘要 -->
     <div class="lg:col-span-5 px-4 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12 lg:border-r border-rule flex flex-col justify-between">
       <div>
         <div class="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-rule">
           <span class="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
             {HERO_DATA.eyebrow}
           </span>
-          <span class="font-mono text-[11px] text-pepper tracking-wider">现货直批</span>
+          <span class="font-mono text-[11px] text-pepper tracking-wider">1200㎡ 现货直批</span>
         </div>
 
-        <h1 class="font-serif font-bold text-[1.875rem] sm:text-[2.375rem] lg:text-[2.625rem] xl:text-[2.875rem] leading-[1.18] tracking-tight text-ink">
+        <h1 class="font-serif font-bold text-[1.875rem] sm:text-[2.375rem] lg:text-[2.5rem] xl:text-[2.75rem] leading-[1.18] tracking-tight text-ink">
           {HERO_DATA.headline}
         </h1>
 
@@ -33,23 +33,29 @@ import { HERO_DATA, SITE_CONFIG } from '../data/site';
           </button>
 
           <a
-            href={SITE_CONFIG.phoneHref}
-            class="px-5 py-3.5 border border-ink bg-paper hover:bg-ink hover:text-paper text-ink text-sm font-medium transition-colors rounded-none text-center tabular-nums"
+            href={withBase('/categories/')}
+            class="px-5 py-3.5 border border-ink bg-paper hover:bg-ink hover:text-paper text-ink text-sm font-medium transition-colors rounded-none text-center"
           >
-            {HERO_DATA.secondaryCta} · {SITE_CONFIG.phoneDisplay}
+            {HERO_DATA.secondaryCta} →
           </a>
         </div>
       </div>
 
-      <dl class="mt-9 pt-4 border-t border-rule divide-y divide-rule">
-        {
-          HERO_DATA.ledger.map((row) => (
-            <div class="py-2.5 flex items-baseline justify-between gap-4 text-xs sm:text-[13px]">
-              <dt class="text-ink-muted shrink-0">{row.label}</dt>
-              <dd class="font-mono text-ink text-right tabular-nums">{row.value}</dd>
-            </div>
-          ))
-        }
+      <dl class="mt-8 pt-4 border-t border-rule divide-y divide-rule">
+        <div class="py-2.5 flex items-baseline justify-between gap-4 text-xs sm:text-[13px]">
+          <dt class="text-ink-muted shrink-0">东嘎门面</dt>
+          <dd class="text-ink text-right">{SITE_CONFIG.storefrontAddress}</dd>
+        </div>
+        <div class="py-2.5 flex items-baseline justify-between gap-4 text-xs sm:text-[13px]">
+          <dt class="text-ink-muted shrink-0">柳东大仓</dt>
+          <dd class="text-ink text-right">{SITE_CONFIG.warehouseAddress}</dd>
+        </div>
+        <div class="py-2.5 flex items-baseline justify-between gap-4 text-xs sm:text-[13px]">
+          <dt class="text-ink-muted shrink-0">对接专线</dt>
+          <dd class="font-mono text-ink text-right tabular-nums">
+            孙老板 {SITE_CONFIG.contacts[0].phoneDisplay} · 王老板 {SITE_CONFIG.contacts[1].phoneDisplay}
+          </dd>
+        </div>
       </dl>
     </div>
 
@@ -63,15 +69,33 @@ import { HERO_DATA, SITE_CONFIG } from '../data/site';
           height="766"
           loading="eager"
           decoding="async"
-          class="w-full h-[260px] sm:h-[380px] lg:h-full lg:min-h-[540px] object-cover block"
+          class="w-full h-[260px] sm:h-[380px] lg:h-full lg:min-h-[520px] object-cover block"
         />
       </div>
       <div class="border-t border-rule px-4 sm:px-6 py-3 bg-paper flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs text-ink-muted">{SITE_CONFIG.address}</span>
+        <span class="text-xs text-ink-muted">{SITE_CONFIG.serviceArea}</span>
         <span class="font-mono text-[11px] tracking-wider text-ink tabular-nums">
           {HERO_DATA.imageCaption}
         </span>
       </div>
+    </div>
+  </div>
+
+  <!-- 底部 4 格真实核实指标带 -->
+  <div class="border-t border-ink bg-paper-alt">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-rule">
+      {
+        FACT_METRICS.map((m) => (
+          <div class="px-4 py-4 sm:px-6 sm:py-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] text-pepper tabular-nums">{m.code}</span>
+              <span class="text-[11px] text-ink-muted">{m.label}</span>
+            </div>
+            <p class="mt-1.5 font-serif font-bold text-xl sm:text-2xl text-ink tabular-nums">{m.value}</p>
+            <p class="mt-1 text-xs text-ink-muted leading-snug">{m.detail}</p>
+          </div>
+        ))
+      }
     </div>
   </div>
 </section>

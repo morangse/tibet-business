@@ -1,23 +1,26 @@
 ---
 import { NAV_ITEMS, SITE_CONFIG } from '../data/site';
+
+const [sunBoss, wangBoss] = SITE_CONFIG.contacts;
 ---
 
-<footer class="border-t-2 border-ink bg-paper-alt pb-24 md:pb-10">
+<footer class="border-t-2 border-ink bg-paper pb-24 md:pb-10">
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-rule">
       <div class="md:col-span-5 space-y-2.5">
         <div class="flex items-center gap-2.5">
-          <span class="font-serif font-bold text-lg text-ink">{SITE_CONFIG.brandName}</span>
+          <span class="font-serif font-bold text-lg text-ink">{SITE_CONFIG.storefrontTitle}</span>
           <span class="h-3.5 w-px bg-rule" aria-hidden="true"></span>
           <span class="font-mono text-xs tracking-widest text-ink-muted">{SITE_CONFIG.brandEn}</span>
         </div>
+        <p class="text-xs text-ink-muted">{SITE_CONFIG.tibetanName}</p>
         <p class="text-xs sm:text-[13px] text-ink-muted leading-relaxed max-w-md">
-          {SITE_CONFIG.address}。主营餐饮调味品、米面粮油、干杂香料及肉类罐头整箱批发。全站不公开具体商品报价，当日批发价以订货小程序或电话核单为准。
+          扎根拉萨堆龙 12 年。门面位于{SITE_CONFIG.storefrontAddress}；仓储位于{SITE_CONFIG.warehouseAddress}。全站不公开具体商品报价，当日批发价统一以订货小程序或电话核单为准。
         </p>
       </div>
 
       <div class="md:col-span-3 space-y-2">
-        <p class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">目录跳转</p>
+        <p class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">网站栏目</p>
         <ul class="space-y-1.5 text-xs sm:text-[13px]">
           {
             NAV_ITEMS.map((item) => (
@@ -32,11 +35,17 @@ import { NAV_ITEMS, SITE_CONFIG } from '../data/site';
       </div>
 
       <div class="md:col-span-4 space-y-2">
-        <p class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">联系与合规备案</p>
+        <p class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">实名联系与备案</p>
         <p class="text-xs text-ink-muted">
-          热线电话：
-          <a href={SITE_CONFIG.phoneHref} class="font-mono text-ink hover:text-pepper tabular-nums">
-            {SITE_CONFIG.phoneDisplay}
+          {sunBoss.name}（仓库）：
+          <a href={sunBoss.phoneHref} class="font-mono text-ink hover:text-pepper tabular-nums">
+            {sunBoss.phoneDisplay}
+          </a>
+        </p>
+        <p class="text-xs text-ink-muted">
+          {wangBoss.name}（门面）：
+          <a href={wangBoss.phoneHref} class="font-mono text-ink hover:text-pepper tabular-nums">
+            {wangBoss.phoneDisplay}
           </a>
         </p>
         <p class="text-xs text-ink-muted">
@@ -64,29 +73,37 @@ import { NAV_ITEMS, SITE_CONFIG } from '../data/site';
     </div>
 
     <div class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] font-mono text-ink-muted">
-      <span>© 2026 {SITE_CONFIG.legalName}</span>
+      <span>© 2026 {SITE_CONFIG.legalName} · 12 YEARS IN DUILONG</span>
       <span>WHOLESALE CATALOG ONLY · NO PUBLIC PRICING</span>
     </div>
   </div>
 </footer>
 
-<!-- 移动端固定吸底转化双键条 -->
+<!-- 移动端固定吸底三键栏 -->
 <div
   aria-label="移动端快捷联系与查价栏"
-  class="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-ink bg-paper grid grid-cols-2"
+  class="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-ink bg-paper grid grid-cols-3"
 >
   <a
-    href={SITE_CONFIG.phoneHref}
-    class="h-[52px] px-3 border-r border-ink flex items-center justify-center text-sm font-medium text-ink hover:bg-paper-alt transition-colors"
+    href={sunBoss.phoneHref}
+    class="h-[52px] px-2 border-r border-ink flex flex-col items-center justify-center text-ink hover:bg-paper-alt transition-colors"
   >
-    拨打电话
+    <span class="text-xs font-medium leading-tight">仓库 孙老板</span>
+    <span class="font-mono text-[10px] text-ink-muted tabular-nums leading-tight mt-0.5">173-3555-5838</span>
+  </a>
+  <a
+    href={wangBoss.phoneHref}
+    class="h-[52px] px-2 border-r border-ink flex flex-col items-center justify-center text-ink hover:bg-paper-alt transition-colors"
+  >
+    <span class="text-xs font-medium leading-tight">门面 王老板</span>
+    <span class="font-mono text-[10px] text-ink-muted tabular-nums leading-tight mt-0.5">153-3396-0780</span>
   </a>
   <button
     type="button"
     data-open-inquiry
     data-inquiry-item=""
-    class="h-[52px] px-3 bg-pepper hover:bg-pepper-hover flex items-center justify-center text-sm font-medium text-paper transition-colors cursor-pointer"
+    class="h-[52px] px-2 bg-pepper hover:bg-pepper-hover flex items-center justify-center text-xs font-medium text-paper transition-colors cursor-pointer"
   >
-    进小程序查价 ↗
+    小程序查价 ↗
   </button>
 </div>

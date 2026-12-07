@@ -1,0 +1,85 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { SITE_CONFIG, withBase } from '../../data/site';
+import { GUIDE_ARTICLES, getGuideUrl } from '../../data/guides';
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE_CONFIG.siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: '采购指南', item: `${SITE_CONFIG.siteUrl}/guides/` },
+  ],
+};
+---
+
+<Layout
+  title={`餐饮采购指南与配货参考 — ${SITE_CONFIG.brandName}`}
+  description="拉萨餐饮开店调料备货清单、粉面火锅店大件规格降本技巧、东嘎市场自提与发西藏各地市物流指南、批发核价说明。"
+  activeNav="guides"
+  extraJsonLd={[breadcrumbJsonLd]}
+>
+  <section class="border-b border-ink bg-paper-alt">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <nav aria-label="面包屑导航" class="font-mono text-xs text-ink-muted flex items-center gap-2">
+        <a href={withBase('/')} class="hover:text-pepper">首页</a>
+        <span>/</span>
+        <span class="text-ink">采购指南</span>
+      </nav>
+
+      <h1 class="mt-4 font-serif font-bold text-3xl sm:text-4xl text-ink leading-tight">
+        餐饮采购、选品与发运实用指南
+      </h1>
+      <p class="mt-3 max-w-3xl text-sm sm:text-base text-ink-muted leading-relaxed">
+        把十二年在一线配合拉萨餐馆、食堂和地市批发部总结出来的实用配货门道整理成短文，方便新老老板照单采购、少走弯路。
+      </p>
+    </div>
+  </section>
+
+  <section aria-label="采购指南文章列表" class="border-b border-ink bg-paper">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-ink">
+        {
+          GUIDE_ARTICLES.map((article) => (
+            <article class="border-r border-b border-ink p-6 sm:p-8 flex flex-col justify-between gap-5 hover:bg-paper-alt/50 transition-colors">
+              <div>
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-rule text-xs">
+                  <span class="font-mono text-pepper tabular-nums">
+                    {article.code} · {article.category}
+                  </span>
+                  <span class="font-mono text-[11px] text-ink-muted tabular-nums">
+                    {article.publishedAt} · {article.readingTime}
+                  </span>
+                </div>
+                <h2 class="mt-4 font-serif font-bold text-xl sm:text-2xl text-ink leading-snug">
+                  <a href={getGuideUrl(article.slug)} class="hover:text-pepper transition-colors">
+                    {article.title}
+                  </a>
+                </h2>
+                <p class="mt-3 text-xs sm:text-sm text-ink-muted leading-relaxed">
+                  {article.summary}
+                </p>
+              </div>
+              <div class="pt-4 border-t border-rule flex items-center justify-between">
+                <a
+                  href={getGuideUrl(article.slug)}
+                  class="px-4 py-2.5 border border-ink bg-paper hover:bg-ink hover:text-paper text-xs font-medium text-ink transition-colors rounded-none"
+                >
+                  阅读全文 →
+                </a>
+                <button
+                  type="button"
+                  data-open-inquiry
+                  data-inquiry-item={`咨询指南：${article.title}`}
+                  class="font-mono text-xs text-pepper hover:underline underline-offset-4 cursor-pointer"
+                >
+                  发采购单核价 ↗
+                </button>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,24 +1,23 @@
 # 图片资源目录说明
 
-本目录存放润美调味品商行官网所需的静态图片资源。所有引用路径均集中配置在 `src/data/site.ts` 中，替换同名文件或修改对应路径即可生效。
+本目录存放润美调味品商行官网的全部实拍静态图片，路径集中配置在 `src/data/site.ts` 中，替换同名文件或修改对应路径后执行 `npm run build` 即可生效。
 
-## 1. 大仓实景与首屏主图
-- `warehouse-main.jpg`：首屏（Hero）右侧主视觉实拍图，展示堆龙大仓整墙整箱现货堆头。建议比例横向（约 4:3），宽度 ≥ 1000px。
-- `warehouse-1.jpg`：大仓实景画廊 `FIG.02`，整托海天味极鲜备货实拍。
-- `warehouse-2.jpg`：大仓实景画廊 `FIG.03`，大挂车整车午餐肉罐头直发到仓实拍。
-- `warehouse-3.jpg`：大仓实景画廊 `FIG.04`，粮油与糖类整墙高库存实拍。
+## 1. 门面与大仓实景照片
+- `storefront.jpg`：东嘎农贸批发市场 7-101、7-102 实体门面实拍（含藏汉双语门头与真实联系电话）。
+- `warehouse-1200.jpg`：堆龙柳东路三彪门窗 15 号仓库（1200㎡）纵深通道与大豆油整墙实拍。
+- `warehouse-main.jpg`：首屏主图 `FIG.01`，堆龙大仓整墙老陈醋现货实拍。
+- `warehouse-1.jpg`：大仓实景 `FIG.02`，整托海天味极鲜备货实拍（兼作大类 02「酱油蚝油醋与料酒香油」示意图）。
+- `warehouse-2.jpg`：大仓实景 `FIG.03`，大挂车整车午餐肉罐头直发到仓实拍（兼作大类 06「肉类罐头与副食」示意图）。
+- `warehouse-3.jpg`：大仓实景 `FIG.04`，福临门一级大豆油与白糖整墙高库存实拍（兼作大类 01「食用油与米面粮油」示意图）。
+- `warehouse-4.jpg`：豆瓣酱与鸡精调料整墙高垛实拍（作大类 04「豆瓣酱汁与鸡精鸡粉」示意图）。
+- `warehouse-5.jpg`：1200㎡ 大仓副食整箱通道实拍（关于润美页面实仓画廊使用）。
+- `cat-noodles.jpg`：粉丝粉条整件大宗备货实拍（作大类 05「粉丝粉条与干货豆制品」示意图）。
 
 ## 2. 微信小程序码
-- `miniprogram-qr.png`：微信小程序「拉萨润美调味品商行 订货小程序」太阳码。切勿裁切或修改码区图案，如需更换请直接覆盖此文件。
+- `miniprogram-qr.png`：微信小程序「拉萨润美调味品商行 · 订货小程序」太阳码。切勿裁切或修改码区图案。
 
-## 3. 商品规格目录缩略图（`products/`）
-目前以下高频实拍单品已内置真实产品图：
-- `products/sherpa-chili.jpg`：夏尔巴辣椒 380g
+## 3. 特色与品类重点实拍图（`products/`）
+- `products/sherpa-chili.jpg`：夏尔巴辣椒 380g（兼作大类 03「香料辣椒与火锅底料」示意图）
 - `products/hotpot-base.jpg`：重庆老火锅底料 500g
 - `products/bintai-luncheon.jpg`：宾太云腿午餐肉罐头 340g
 - `products/meining-luncheon.jpg`：美宁午餐肉罐头 198g
-
-其余未配置图片的商品条目在规格表中自动显示极简编号灰纸占位（例如 `RM-201`），不会出现破图。如需补充其余商品实拍图：
-1. 将裁切干净的方形或近方形照片放入 `public/images/products/`（例如 `haitian-weijixian.jpg`、`liushi-vermicelli.jpg`）。
-2. 在 `src/data/site.ts` 的 `CATALOG_ITEMS` 对应条目中添加 `image: '/images/products/文件名.jpg'` 字段。
-3. 重新执行 `npm run build` 即可。

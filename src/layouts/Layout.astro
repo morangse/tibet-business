@@ -1,80 +1,65 @@
 ---
 import '../styles/global.css';
+import Header from '../components/Header.astro';
+import ContactCtaBand from '../components/ContactCtaBand.astro';
+import Footer from '../components/Footer.astro';
+import InquiryModal from '../components/InquiryModal.astro';
 import {
   SITE_CONFIG,
   HERO_DATA,
-  CATALOG_CATEGORIES,
-  CATALOG_ITEMS,
-  FAQ_ITEMS,
+  MAJOR_CATEGORIES,
+  type NavKey,
 } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
+  activeNav?: NavKey;
+  extraJsonLd?: Record<string, unknown>[];
 }
 
 const {
   title = SITE_CONFIG.title,
   description = SITE_CONFIG.description,
+  activeNav = 'home',
+  extraJsonLd = [],
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, SITE_CONFIG.siteUrl).toString();
 const heroImageUrl = new URL(HERO_DATA.image, SITE_CONFIG.siteUrl).toString();
 
-const offerCatalogSchema = CATALOG_CATEGORIES.filter((c) => c.id !== 'all').map((cat) => {
-  const items = CATALOG_ITEMS.filter((item) => item.category === cat.id);
-  return {
-    '@type': 'OfferCatalog',
-    name: cat.label,
-    itemListElement: items.map((item) => ({
-      '@type': 'ListItem',
-      name: `${item.brand} ${item.name}（${item.spec}）`,
-      description: `${item.usage}${item.note ? ` · ${item.note}` : ''}`,
-    })),
-  };
-});
-
 const wholesaleStoreJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WholesaleStore',
   name: SITE_CONFIG.brandName,
+  alternateName: SITE_CONFIG.storefrontTitle,
   legalName: SITE_CONFIG.legalName,
   description: SITE_CONFIG.description,
   url: SITE_CONFIG.siteUrl,
   image: heroImageUrl,
-  telephone: SITE_CONFIG.phoneDisplay,
+  telephone: SITE_CONFIG.contacts.map((c) => c.phoneDisplay),
   address: {
     '@type': 'PostalAddress',
     addressCountry: 'CN',
     addressRegion: '西藏自治区',
     addressLocality: '拉萨市',
-    streetAddress: '堆龙德庆区堆龙市场',
+    streetAddress: '堆龙德庆区东嘎农贸批发市场门面7-101、7-102 / 柳东路三彪门窗15号仓库（1200㎡）',
   },
   areaServed: [
-    '拉萨市堆龙德庆区',
+    '拉萨市堆龙德庆区东嘎农贸批发市场周边',
     '拉萨市城区',
-    '拉萨周边县区',
-    '西藏自治区各地市物流专线',
+    '日喀则市、山南市、林芝市、那曲市、昌都市、阿里地区物流专线',
   ],
   openingHours: 'Mo-Su 08:30-19:30',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: '餐饮调味品与米面粮油整箱批发目录',
-    itemListElement: offerCatalogSchema,
+    name: '润美调味品商行六大主营品类（整箱批发）',
+    itemListElement: MAJOR_CATEGORIES.map((cat) => ({
+      '@type': 'OfferCatalog',
+      name: cat.name,
+      description: `${cat.shortDesc}（代表箱规：${cat.specExample}）`,
+    })),
   },
-};
-
-const faqPageJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: FAQ_ITEMS.map((faq) => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.answer,
-    },
-  })),
 };
 
 const faviconSvg = `data:image/svg+xml,${encodeURIComponent(
@@ -103,9 +88,159 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent(
     <meta property="og:image" content={heroImageUrl} />
 
     <script type="application/ld+json" set:html={JSON.stringify(wholesaleStoreJsonLd)} />
-    <script type="application/ld+json" set:html={JSON.stringify(faqPageJsonLd)} />
+    {
+      extraJsonLd.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
   </head>
   <body id="top" class="min-h-screen bg-paper text-ink antialiased selection:bg-pepper selection:text-paper">
-    <slot />
+    <Header activeNav={activeNav} />
+    <main>
+      <slot />
+    </main>
+    <ContactCtaBand />
+    <Footer />
+    <InquiryModal />
+
+    <script define:vars={{ wechatId: SITE_CONFIG.wechatId }}>
+      (() => {
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+
+        if (mobileToggle && mobileNav) {
+          mobileToggle.addEventListener('click', () => {
+            const isOpen = !mobileNav.classList.contains('hidden');
+            mobileNav.classList.toggle('hidden', isOpen);
+            mobileToggle.setAttribute('aria-expanded', String(!isOpen));
+          });
+
+          mobileNav.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+            link.addEventListener('click', () => {
+              mobileNav.classList.add('hidden');
+              mobileToggle.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        // FAQ 手风琴交互
+        const faqButtons = Array.from(document.querySelectorAll('[data-faq-toggle]'));
+        for (const btn of faqButtons) {
+          btn.addEventListener('click', () => {
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            const panelId = btn.getAttribute('aria-controls');
+            const panel = panelId ? document.getElementById(panelId) : null;
+            const icon = btn.querySelector('[data-faq-icon]');
+
+            btn.setAttribute('aria-expanded', String(!expanded));
+            if (panel) panel.classList.toggle('hidden', expanded);
+            if (icon) icon.textContent = expanded ? '+' : '−';
+          });
+        }
+
+        // 小程序查价弹窗逻辑
+        const modal = document.getElementById('inquiry-modal');
+        const modalClose = document.getElementById('inquiry-modal-close');
+        const itemNameEl = document.getElementById('inquiry-item-name');
+        let lastTriggerEl = null;
+
+        function openInquiryModal(itemText, triggerEl) {
+          if (!modal) return;
+          lastTriggerEl = triggerEl instanceof HTMLElement ? triggerEl : null;
+          if (itemNameEl) {
+            itemNameEl.textContent =
+              itemText && itemText.trim().length > 0
+                ? `正在查询：${itemText.trim()}`
+                : '正在查询：全品类现货清单与今日批发价';
+          }
+          modal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          if (modalClose instanceof HTMLElement) {
+            modalClose.focus();
+          }
+        }
+
+        function closeInquiryModal() {
+          if (!modal || modal.classList.contains('hidden')) return;
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
+          if (lastTriggerEl) {
+            lastTriggerEl.focus();
+            lastTriggerEl = null;
+          }
+        }
+
+        document.addEventListener('click', (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const openBtn = target.closest('[data-open-inquiry]');
+          if (openBtn) {
+            const item = openBtn.getAttribute('data-inquiry-item') || '';
+            openInquiryModal(item, openBtn);
+            return;
+          }
+
+          if (target === modal || target.closest('#inquiry-modal-close')) {
+            closeInquiryModal();
+          }
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            closeInquiryModal();
+          }
+        });
+
+        // 复制微信号（Clipboard API + fallback 降级）
+        const copyFeedbackEls = Array.from(document.querySelectorAll('.copy-feedback'));
+
+        async function copyWechat() {
+          let copied = false;
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(wechatId);
+              copied = true;
+            } catch {
+              copied = false;
+            }
+          }
+
+          if (!copied) {
+            const textarea = document.createElement('textarea');
+            textarea.value = wechatId;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+              const exec = Reflect.get(document, 'execCommand');
+              if (typeof exec === 'function') {
+                copied = Boolean(exec.call(document, 'copy'));
+              }
+            } catch {
+              copied = false;
+            }
+            document.body.removeChild(textarea);
+          }
+
+          const msg = copied
+            ? `已复制孙老板微信号：${wechatId}，可直接微信添加发采购单`
+            : `孙老板微信号：${wechatId}（请手动复制添加）`;
+
+          for (const el of copyFeedbackEls) {
+            el.textContent = msg;
+            el.classList.remove('hidden');
+          }
+        }
+
+        document.querySelectorAll('[data-copy-wechat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            copyWechat();
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
