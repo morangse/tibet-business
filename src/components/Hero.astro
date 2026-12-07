@@ -1,0 +1,77 @@
+---
+import { HERO_DATA, SITE_CONFIG } from '../data/site';
+---
+
+<section aria-label="堆龙大仓现货概览" class="border-b border-ink">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+    <!-- 左侧：标题、事实说明、核心转化按钮与交易规矩明细 -->
+    <div class="lg:col-span-5 px-4 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12 lg:border-r border-rule flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-rule">
+          <span class="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+            {HERO_DATA.eyebrow}
+          </span>
+          <span class="font-mono text-[11px] text-pepper tracking-wider">现货直批</span>
+        </div>
+
+        <h1 class="font-serif font-bold text-[1.875rem] sm:text-[2.375rem] lg:text-[2.625rem] xl:text-[2.875rem] leading-[1.18] tracking-tight text-ink">
+          {HERO_DATA.headline}
+        </h1>
+
+        <div class="mt-5 space-y-2.5 text-sm sm:text-[15px] leading-relaxed text-ink-muted">
+          {HERO_DATA.facts.map((line) => <p>{line}</p>)}
+        </div>
+
+        <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <button
+            type="button"
+            data-open-inquiry
+            data-inquiry-item=""
+            class="px-5 py-3.5 bg-pepper hover:bg-pepper-hover text-paper text-sm font-medium tracking-wide transition-colors rounded-none cursor-pointer text-center"
+          >
+            {HERO_DATA.primaryCta} ↗
+          </button>
+
+          <a
+            href={SITE_CONFIG.phoneHref}
+            class="px-5 py-3.5 border border-ink bg-paper hover:bg-ink hover:text-paper text-ink text-sm font-medium transition-colors rounded-none text-center tabular-nums"
+          >
+            {HERO_DATA.secondaryCta} · {SITE_CONFIG.phoneDisplay}
+          </a>
+        </div>
+      </div>
+
+      <dl class="mt-9 pt-4 border-t border-rule divide-y divide-rule">
+        {
+          HERO_DATA.ledger.map((row) => (
+            <div class="py-2.5 flex items-baseline justify-between gap-4 text-xs sm:text-[13px]">
+              <dt class="text-ink-muted shrink-0">{row.label}</dt>
+              <dd class="font-mono text-ink text-right tabular-nums">{row.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <!-- 右侧：真实仓库整墙堆头实拍图（直角无遮罩） -->
+    <div class="lg:col-span-7 flex flex-col bg-paper-alt border-t lg:border-t-0 border-rule">
+      <div class="relative flex-1 overflow-hidden">
+        <img
+          src={HERO_DATA.image}
+          alt={HERO_DATA.imageAlt}
+          width="1024"
+          height="766"
+          loading="eager"
+          decoding="async"
+          class="w-full h-[260px] sm:h-[380px] lg:h-full lg:min-h-[540px] object-cover block"
+        />
+      </div>
+      <div class="border-t border-rule px-4 sm:px-6 py-3 bg-paper flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs text-ink-muted">{SITE_CONFIG.address}</span>
+        <span class="font-mono text-[11px] tracking-wider text-ink tabular-nums">
+          {HERO_DATA.imageCaption}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

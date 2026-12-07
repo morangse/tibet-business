@@ -1,0 +1,75 @@
+---
+import { SITE_CONFIG } from '../data/site';
+---
+
+<div
+  id="inquiry-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="inquiry-modal-title"
+  class="hidden fixed inset-0 z-50 bg-ink/75 flex items-center justify-center p-4"
+>
+  <div class="w-full max-w-[440px] bg-paper border-2 border-ink rounded-none">
+    <!-- 顶部栏 -->
+    <div class="px-5 py-3.5 border-b border-ink bg-paper-alt flex items-center justify-between gap-4">
+      <h2 id="inquiry-modal-title" class="font-mono text-xs tracking-wider text-ink uppercase">
+        RUNMEI · 小程序查价与下单
+      </h2>
+      <button
+        type="button"
+        id="inquiry-modal-close"
+        aria-label="关闭小程序查价窗口"
+        class="w-9 h-9 border border-ink bg-paper hover:bg-ink hover:text-paper text-lg leading-none flex items-center justify-center transition-colors rounded-none cursor-pointer"
+      >
+        ×
+      </button>
+    </div>
+
+    <!-- 当前查询货品提示 -->
+    <div class="px-5 py-3 border-b border-rule bg-paper">
+      <p class="font-mono text-[11px] text-ink-muted">当前查询货品</p>
+      <p id="inquiry-item-name" class="mt-1 text-sm sm:text-[15px] font-semibold text-pepper leading-snug">
+        正在查询：全品类当日批发价与现货清单
+      </p>
+    </div>
+
+    <!-- 小程序码与端别指引 -->
+    <div class="px-5 py-6 flex flex-col items-center text-center">
+      <div class="p-2 border border-ink bg-white">
+        <img
+          src={SITE_CONFIG.miniprogramQr}
+          alt={SITE_CONFIG.miniprogramName}
+          width="216"
+          height="216"
+          class="w-[196px] h-[196px] sm:w-[216px] sm:h-[216px] object-contain block"
+        />
+      </div>
+
+      <p class="hidden md:block mt-4 text-sm font-semibold text-ink">
+        微信扫码查看今日批发价并下单
+      </p>
+      <p class="block md:hidden mt-4 text-sm font-semibold text-ink leading-snug">
+        微信内长按识别，浏览器打开请截图后微信扫一扫
+      </p>
+      <p class="mt-1.5 text-xs text-ink-muted">{SITE_CONFIG.miniprogramName}</p>
+      <p class="copy-feedback hidden mt-2 text-xs font-mono text-pepper" role="status" aria-live="polite"></p>
+    </div>
+
+    <!-- 底部一键操作 -->
+    <div class="border-t border-ink grid grid-cols-2 divide-x divide-ink">
+      <button
+        type="button"
+        data-copy-wechat
+        class="min-h-[48px] px-3 py-2.5 bg-paper hover:bg-paper-alt text-xs sm:text-sm font-medium text-ink transition-colors rounded-none cursor-pointer"
+      >
+        复制微信号 <span class="font-mono">({SITE_CONFIG.wechatId})</span>
+      </button>
+      <a
+        href={SITE_CONFIG.phoneHref}
+        class="min-h-[48px] px-3 py-2.5 bg-pepper hover:bg-pepper-hover text-xs sm:text-sm font-medium text-paper transition-colors flex items-center justify-center tabular-nums"
+      >
+        拨号核价 {SITE_CONFIG.phoneDisplay}
+      </a>
+    </div>
+  </div>
+</div>

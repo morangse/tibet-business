@@ -1,0 +1,92 @@
+---
+import { NAV_ITEMS, SITE_CONFIG } from '../data/site';
+---
+
+<footer class="border-t-2 border-ink bg-paper-alt pb-24 md:pb-10">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-rule">
+      <div class="md:col-span-5 space-y-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="font-serif font-bold text-lg text-ink">{SITE_CONFIG.brandName}</span>
+          <span class="h-3.5 w-px bg-rule" aria-hidden="true"></span>
+          <span class="font-mono text-xs tracking-widest text-ink-muted">{SITE_CONFIG.brandEn}</span>
+        </div>
+        <p class="text-xs sm:text-[13px] text-ink-muted leading-relaxed max-w-md">
+          {SITE_CONFIG.address}。主营餐饮调味品、米面粮油、干杂香料及肉类罐头整箱批发。全站不公开具体商品报价，当日批发价以订货小程序或电话核单为准。
+        </p>
+      </div>
+
+      <div class="md:col-span-3 space-y-2">
+        <p class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">目录跳转</p>
+        <ul class="space-y-1.5 text-xs sm:text-[13px]">
+          {
+            NAV_ITEMS.map((item) => (
+              <li>
+                <a href={item.href} class="text-ink hover:text-pepper transition-colors">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="md:col-span-4 space-y-2">
+        <p class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">联系与合规备案</p>
+        <p class="text-xs text-ink-muted">
+          热线电话：
+          <a href={SITE_CONFIG.phoneHref} class="font-mono text-ink hover:text-pepper tabular-nums">
+            {SITE_CONFIG.phoneDisplay}
+          </a>
+        </p>
+        <p class="text-xs text-ink-muted">
+          微信号：<span class="font-mono text-ink">{SITE_CONFIG.wechatId}</span>
+        </p>
+        <div class="pt-1 flex flex-col gap-1 text-xs text-ink-muted">
+          <a
+            href={SITE_CONFIG.icpRecord.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-ink transition-colors"
+          >
+            {SITE_CONFIG.icpRecord.text}
+          </a>
+          <a
+            href={SITE_CONFIG.policeRecord.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-ink transition-colors"
+          >
+            {SITE_CONFIG.policeRecord.text}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] font-mono text-ink-muted">
+      <span>© 2026 {SITE_CONFIG.legalName}</span>
+      <span>WHOLESALE CATALOG ONLY · NO PUBLIC PRICING</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 移动端固定吸底转化双键条 -->
+<div
+  aria-label="移动端快捷联系与查价栏"
+  class="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-ink bg-paper grid grid-cols-2"
+>
+  <a
+    href={SITE_CONFIG.phoneHref}
+    class="h-[52px] px-3 border-r border-ink flex items-center justify-center text-sm font-medium text-ink hover:bg-paper-alt transition-colors"
+  >
+    拨打电话
+  </a>
+  <button
+    type="button"
+    data-open-inquiry
+    data-inquiry-item=""
+    class="h-[52px] px-3 bg-pepper hover:bg-pepper-hover flex items-center justify-center text-sm font-medium text-paper transition-colors cursor-pointer"
+  >
+    进小程序查价 ↗
+  </button>
+</div>

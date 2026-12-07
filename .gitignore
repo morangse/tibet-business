@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+*.log
+.DS_Store
+.android/
+.gradle/
+.bashrc
+.bash_logout
+.profile
+upload/
+/*.jpeg
