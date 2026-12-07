@@ -9,32 +9,32 @@ const [sunBoss, wangBoss] = SITE_CONFIG.contacts;
   role="dialog"
   aria-modal="true"
   aria-labelledby="inquiry-modal-title"
-  class="hidden fixed inset-0 z-50 bg-ink/75 flex items-center justify-center p-4"
+  class="hidden fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-sm flex items-center justify-center p-4"
 >
-  <div class="w-full max-w-[460px] bg-paper border-2 border-ink rounded-none max-h-[92vh] overflow-y-auto">
-    <div class="px-5 py-3.5 border-b border-ink bg-paper-alt flex items-center justify-between gap-4">
-      <h2 id="inquiry-modal-title" class="font-mono text-xs tracking-wider text-ink uppercase">
-        RUNMEI · 小程序查价与人工核单
+  <div class="w-full max-w-[460px] bg-paper border border-hairline rounded-none max-h-[92vh] overflow-y-auto">
+    <div class="px-5 py-4 border-b border-hairline bg-paper-alt flex items-center justify-between gap-4">
+      <h2 id="inquiry-modal-title" class="font-serif font-semibold editorial-heading text-base text-ink">
+        小程序查价与实名核单
       </h2>
       <button
         type="button"
         id="inquiry-modal-close"
         aria-label="关闭小程序查价窗口"
-        class="w-9 h-9 border border-ink bg-paper hover:bg-ink hover:text-paper text-lg leading-none flex items-center justify-center transition-colors rounded-none cursor-pointer"
+        class="w-9 h-9 border border-hairline bg-paper hover:bg-charcoal hover:text-paper text-lg leading-none flex items-center justify-center transition-colors rounded-none cursor-pointer"
       >
         ×
       </button>
     </div>
 
-    <div class="px-5 py-3 border-b border-rule bg-paper">
-      <p class="font-mono text-[11px] text-ink-muted">当前查询类目 / 货品</p>
-      <p id="inquiry-item-name" class="mt-1 text-sm sm:text-[15px] font-semibold text-pepper leading-snug">
+    <div class="px-5 py-3.5 border-b border-hairline bg-paper">
+      <p class="text-[11px] text-ink-muted">当前查询类目 / 货品</p>
+      <p id="inquiry-item-name" class="mt-1 text-sm sm:text-[15px] font-medium text-cinnabar leading-snug">
         正在查询：全品类现货清单与今日批发价
       </p>
     </div>
 
-    <div class="px-5 py-5 flex flex-col items-center text-center">
-      <div class="p-2 border border-ink bg-white">
+    <div class="px-5 py-6 flex flex-col items-center text-center">
+      <div class="p-3 border border-hairline bg-paper-alt">
         <img
           src={SITE_CONFIG.miniprogramQr}
           alt={SITE_CONFIG.miniprogramName}
@@ -44,10 +44,10 @@ const [sunBoss, wangBoss] = SITE_CONFIG.contacts;
         />
       </div>
 
-      <p class="hidden md:block mt-4 text-sm font-semibold text-ink">
+      <p class="hidden md:block mt-4 text-sm font-medium text-ink">
         微信扫码查看今日批发价并下单
       </p>
-      <p class="block md:hidden mt-4 text-sm font-semibold text-ink leading-snug">
+      <p class="block md:hidden mt-4 text-sm font-medium text-ink leading-snug">
         微信内长按识别，浏览器打开请截图后微信扫一扫
       </p>
       <p class="mt-1 text-xs text-ink-muted">{SITE_CONFIG.miniprogramName}</p>
@@ -55,26 +55,26 @@ const [sunBoss, wangBoss] = SITE_CONFIG.contacts;
       <button
         type="button"
         data-copy-wechat
-        class="mt-4 w-full min-h-[42px] px-3 py-2 border border-ink bg-paper hover:bg-paper-alt text-xs font-medium text-ink transition-colors rounded-none cursor-pointer"
+        class="mt-5 w-full min-h-[42px] px-3 py-2 border border-hairline bg-paper-alt/60 hover:bg-paper-alt text-xs font-medium text-ink transition-colors rounded-none cursor-pointer"
       >
         复制老板微信号（<span class="font-mono">{SITE_CONFIG.wechatId}</span>）发送采购清单
       </button>
-      <p class="copy-feedback hidden mt-2 text-xs font-mono text-pepper" role="status" aria-live="polite"></p>
+      <p class="copy-feedback hidden mt-2 text-xs font-mono text-cinnabar" role="status" aria-live="polite"></p>
     </div>
 
-    <div class="border-t border-ink grid grid-cols-2 divide-x divide-ink">
+    <div class="border-t border-hairline grid grid-cols-2 divide-x divide-hairline">
       <a
         href={sunBoss.phoneHref}
-        class="min-h-[52px] px-3 py-2 bg-pepper hover:bg-pepper-hover text-paper transition-colors flex flex-col items-center justify-center text-center"
+        class="min-h-[54px] px-3 py-2 bg-cinnabar hover:bg-cinnabar-hover text-paper transition-colors flex flex-col items-center justify-center text-center"
       >
-        <span class="text-xs font-semibold">{sunBoss.name}（大仓装车）</span>
+        <span class="text-xs font-medium">{sunBoss.name}（大仓装车）</span>
         <span class="font-mono text-[11px] tabular-nums mt-0.5">{sunBoss.phoneDisplay}</span>
       </a>
       <a
         href={wangBoss.phoneHref}
-        class="min-h-[52px] px-3 py-2 bg-paper hover:bg-paper-alt text-ink transition-colors flex flex-col items-center justify-center text-center"
+        class="min-h-[54px] px-3 py-2 bg-paper-alt hover:bg-paper text-ink transition-colors flex flex-col items-center justify-center text-center"
       >
-        <span class="text-xs font-semibold">{wangBoss.name}（东嘎门面）</span>
+        <span class="text-xs font-medium">{wangBoss.name}（东嘎门面）</span>
         <span class="font-mono text-[11px] tabular-nums mt-0.5">{wangBoss.phoneDisplay}</span>
       </a>
     </div>

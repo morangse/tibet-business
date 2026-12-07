@@ -1,17 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f4f1ea;
-  --color-paper-alt: #ece7dd;
-  --color-paper-deep: #e3ddd1;
-  --color-ink: #141413;
-  --color-ink-muted: #57534e;
-  --color-rule: #d6d0c4;
-  --color-pepper: #9e2a2b;
-  --color-pepper-hover: #822021;
+  --color-paper: #f4efe6;
+  --color-paper-alt: #eae3d6;
+  --color-charcoal: #181614;
+  --color-charcoal-soft: #221f1c;
+  --color-ink: #1f1c18;
+  --color-ink-muted: #6e675f;
+  --color-cinnabar: #8e291c;
+  --color-cinnabar-hover: #731f14;
+  --color-hairline: rgba(31, 28, 24, 0.14);
+  --color-hairline-dark: rgba(244, 239, 230, 0.14);
 
-  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
-  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
@@ -22,13 +24,26 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
   }
 
   body {
+    position: relative;
     background-color: var(--color-paper);
     color: var(--color-ink);
     overflow-x: clip;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 45;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
   }
 
   h1,
@@ -38,13 +53,102 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-pepper);
+    outline: 2px solid var(--color-cinnabar);
     outline-offset: 2px;
   }
 }
 
+.editorial-heading {
+  letter-spacing: -0.02em;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* 全站实拍图统一电影感调色与克制缩放交互（禁止用于二维码） */
+.editorial-photo {
+  filter: contrast(1.06) saturate(0.88) sepia(0.06);
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+[data-cat-preview-img] {
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .editorial-photo,
+.editorial-photo-hover:hover {
+  transform: scale(1.035);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-photo {
+    transition: opacity 0.25s ease;
+  }
+
+  .group:hover .editorial-photo,
+  .editorial-photo-hover:hover {
+    transform: none;
+  }
+}
+
+/* 顶部导航栏：首屏初始透明压图，滚动后切换暖白磨砂吸顶 */
+#site-header {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    backdrop-filter 0.35s ease;
+}
+
+#site-header[data-transparent-hero="true"]:not([data-scrolled="true"]) {
+  background-color: transparent;
+  border-bottom-color: rgba(244, 239, 230, 0.16);
+  color: var(--color-paper);
+}
+
+#site-header[data-transparent-hero="true"]:not([data-scrolled="true"]) .header-brand-text,
+#site-header[data-transparent-hero="true"]:not([data-scrolled="true"]) .header-nav-link {
+  color: rgba(244, 239, 230, 0.92);
+}
+
+#site-header[data-transparent-hero="true"]:not([data-scrolled="true"]) .header-nav-link:hover,
+#site-header[data-transparent-hero="true"]:not([data-scrolled="true"]) .header-nav-link[aria-current="page"] {
+  color: var(--color-paper);
+}
+
+#site-header[data-transparent-hero="true"]:not([data-scrolled="true"]) .header-nav-link[aria-current="page"] {
+  border-bottom-color: var(--color-cinnabar);
+}
+
+#site-header[data-transparent-hero="true"]:not([data-scrolled="true"]) .header-mobile-toggle {
+  border-color: rgba(244, 239, 230, 0.3);
+  color: var(--color-paper);
+  background-color: rgba(24, 22, 20, 0.35);
+}
+
+#site-header[data-scrolled="true"],
+#site-header[data-transparent-hero="false"] {
+  background-color: rgba(244, 239, 230, 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--color-hairline);
+  color: var(--color-ink);
+}
+
+/* 分栏画册激活态样式 */
+[data-cat-row][data-active="true"] {
+  background-color: rgba(234, 227, 214, 0.55);
+}
+
+[data-cat-row][data-active="true"] .cat-row-indicator {
+  opacity: 1;
+  transform: scaleY(1);
 }
 
 /* 移动端横向分类栏隐藏原生滚动条但保留滑动能力 */

@@ -8,7 +8,6 @@ export interface GuideSection {
 
 export interface GuideArticle {
   slug: string;
-  code: string;
   category: string;
   title: string;
   summary: string;
@@ -20,7 +19,6 @@ export interface GuideArticle {
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
     slug: 'lhasa-new-restaurant-supply-list',
-    code: 'G-01',
     category: '新店配货',
     title: '拉萨新开餐饮门店与食堂基础调味品粮油备货清单',
     summary:
@@ -56,7 +54,6 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   },
   {
     slug: 'noodle-hotpot-cost-control-guide',
-    code: 'G-02',
     category: '成本控制',
     title: '粉面馆与火锅店如何用大件规格和平替方案控制后厨成本',
     summary:
@@ -87,7 +84,6 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   },
   {
     slug: 'duilong-pickup-and-tibet-logistics',
-    code: 'G-03',
     category: '自提与物流',
     title: '东嘎市场自提、周边近距离配送与拉萨发各地市物流实用指南',
     summary:
@@ -116,7 +112,6 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   },
   {
     slug: 'why-wholesale-checks-daily-price',
-    code: 'G-04',
     category: '行情与核价',
     title: '为什么大仓批发不在官网挂死价，餐饮老板怎么快速核对当日行情',
     summary:

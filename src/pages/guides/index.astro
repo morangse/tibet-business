@@ -19,15 +19,15 @@ const breadcrumbJsonLd = {
   activeNav="guides"
   extraJsonLd={[breadcrumbJsonLd]}
 >
-  <section class="border-b border-ink bg-paper-alt">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      <nav aria-label="面包屑导航" class="font-mono text-xs text-ink-muted flex items-center gap-2">
-        <a href={withBase('/')} class="hover:text-pepper">首页</a>
+  <section class="border-b border-hairline bg-paper-alt">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14">
+      <nav aria-label="面包屑导航" class="text-xs text-ink-muted flex items-center gap-2">
+        <a href={withBase('/')} class="hover:text-cinnabar transition-colors">首页</a>
         <span>/</span>
         <span class="text-ink">采购指南</span>
       </nav>
 
-      <h1 class="mt-4 font-serif font-bold text-3xl sm:text-4xl text-ink leading-tight">
+      <h1 class="mt-4 font-serif font-bold editorial-heading text-3xl sm:text-4xl text-ink leading-tight">
         餐饮采购、选品与发运实用指南
       </h1>
       <p class="mt-3 max-w-3xl text-sm sm:text-base text-ink-muted leading-relaxed">
@@ -36,23 +36,21 @@ const breadcrumbJsonLd = {
     </div>
   </section>
 
-  <section aria-label="采购指南文章列表" class="border-b border-ink bg-paper">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-ink">
+  <section aria-label="采购指南文章列表" class="border-b border-hairline bg-paper">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-hairline">
         {
           GUIDE_ARTICLES.map((article) => (
-            <article class="border-r border-b border-ink p-6 sm:p-8 flex flex-col justify-between gap-5 hover:bg-paper-alt/50 transition-colors">
+            <article class="border-r border-b border-hairline p-6 sm:p-8 flex flex-col justify-between gap-5 hover:bg-paper-alt/40 transition-colors">
               <div>
-                <div class="flex items-center justify-between gap-2 pb-3 border-b border-rule text-xs">
-                  <span class="font-mono text-pepper tabular-nums">
-                    {article.code} · {article.category}
-                  </span>
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-hairline text-xs">
+                  <span class="text-cinnabar">{article.category}</span>
                   <span class="font-mono text-[11px] text-ink-muted tabular-nums">
                     {article.publishedAt} · {article.readingTime}
                   </span>
                 </div>
-                <h2 class="mt-4 font-serif font-bold text-xl sm:text-2xl text-ink leading-snug">
-                  <a href={getGuideUrl(article.slug)} class="hover:text-pepper transition-colors">
+                <h2 class="mt-4 font-serif font-semibold editorial-heading text-xl sm:text-2xl text-ink leading-snug">
+                  <a href={getGuideUrl(article.slug)} class="hover:text-cinnabar transition-colors">
                     {article.title}
                   </a>
                 </h2>
@@ -60,10 +58,10 @@ const breadcrumbJsonLd = {
                   {article.summary}
                 </p>
               </div>
-              <div class="pt-4 border-t border-rule flex items-center justify-between">
+              <div class="pt-4 border-t border-hairline flex items-center justify-between">
                 <a
                   href={getGuideUrl(article.slug)}
-                  class="px-4 py-2.5 border border-ink bg-paper hover:bg-ink hover:text-paper text-xs font-medium text-ink transition-colors rounded-none"
+                  class="px-4 py-2.5 border border-hairline bg-paper hover:bg-charcoal hover:text-paper text-xs font-medium text-ink transition-colors rounded-none"
                 >
                   阅读全文 →
                 </a>
@@ -71,9 +69,9 @@ const breadcrumbJsonLd = {
                   type="button"
                   data-open-inquiry
                   data-inquiry-item={`咨询指南：${article.title}`}
-                  class="font-mono text-xs text-pepper hover:underline underline-offset-4 cursor-pointer"
+                  class="text-xs text-cinnabar hover:underline underline-offset-4 cursor-pointer"
                 >
-                  发采购单核价 ↗
+                  发采购单核价 →
                 </button>
               </div>
             </article>

@@ -16,6 +16,8 @@ interface Props {
   description?: string;
   activeNav?: NavKey;
   extraJsonLd?: Record<string, unknown>[];
+  transparentHero?: boolean;
+  hideContactBand?: boolean;
 }
 
 const {
@@ -23,6 +25,8 @@ const {
   description = SITE_CONFIG.description,
   activeNav = 'home',
   extraJsonLd = [],
+  transparentHero = false,
+  hideContactBand = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, SITE_CONFIG.siteUrl).toString();
@@ -63,7 +67,7 @@ const wholesaleStoreJsonLd = {
 };
 
 const faviconSvg = `data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#141413"/><rect x="4" y="4" width="24" height="24" fill="none" stroke="#F4F1EA" stroke-width="1.5"/><rect x="20" y="6" width="6" height="6" fill="#9E2A2B"/><text x="8" y="23" font-family="serif" font-size="14" font-weight="bold" fill="#F4F1EA">润</text></svg>'
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#181614"/><rect x="4" y="4" width="24" height="24" fill="none" stroke="#F4EFE6" stroke-width="1.5"/><rect x="20" y="6" width="6" height="6" fill="#8E291C"/><text x="8" y="23" font-family="serif" font-size="14" font-weight="bold" fill="#F4EFE6">润</text></svg>'
 )}`;
 ---
 
@@ -78,6 +82,13 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent(
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={faviconSvg} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
@@ -94,17 +105,28 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent(
       ))
     }
   </head>
-  <body id="top" class="min-h-screen bg-paper text-ink antialiased selection:bg-pepper selection:text-paper">
-    <Header activeNav={activeNav} />
+  <body id="top" class="min-h-screen bg-paper text-ink antialiased selection:bg-cinnabar selection:text-paper">
+    <Header activeNav={activeNav} transparentHero={transparentHero} />
     <main>
       <slot />
     </main>
-    <ContactCtaBand />
+    {!hideContactBand && <ContactCtaBand />}
     <Footer />
     <InquiryModal />
 
     <script define:vars={{ wechatId: SITE_CONFIG.wechatId }}>
       (() => {
+        // 顶部导航栏：首屏透明压图，滚动后变为暖白磨砂吸顶
+        const siteHeader = document.getElementById('site-header');
+        if (siteHeader && siteHeader.getAttribute('data-transparent-hero') === 'true') {
+          const syncHeaderScroll = () => {
+            siteHeader.setAttribute('data-scrolled', window.scrollY > 40 ? 'true' : 'false');
+          };
+          syncHeaderScroll();
+          window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+        }
+
+        // 移动端目录展开收起
         const mobileToggle = document.getElementById('mobile-menu-toggle');
         const mobileNav = document.getElementById('mobile-nav');
 
@@ -123,14 +145,96 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent(
           });
         }
 
-        // FAQ 手风琴交互
-        const faqButtons = Array.from(document.querySelectorAll('[data-faq-toggle]'));
-        for (const btn of faqButtons) {
+        // 六大品类分栏交互画册
+        const lookbooks = Array.from(document.querySelectorAll('[data-cat-lookbook]'));
+        for (const lookbook of lookbooks) {
+          const rows = Array.from(lookbook.querySelectorAll('[data-cat-row]'));
+          const previewImgs = Array.from(lookbook.querySelectorAll('[data-cat-preview-img]'));
+          const previewTitle = lookbook.querySelector('[data-cat-preview-title]');
+          const previewBrands = lookbook.querySelector('[data-cat-preview-brands]');
+          const previewSpec = lookbook.querySelector('[data-cat-preview-spec]');
+          const previewUsage = lookbook.querySelector('[data-cat-preview-usage]');
+          const previewCta = lookbook.querySelector('[data-cat-preview-cta]');
+
+          const activateCategory = (indexStr) => {
+            if (!indexStr) return;
+
+            for (const row of rows) {
+              const isTarget = row.getAttribute('data-cat-index') === indexStr;
+              row.setAttribute('data-active', isTarget ? 'true' : 'false');
+            }
+
+            for (const img of previewImgs) {
+              const isTarget = img.getAttribute('data-cat-preview-img') === indexStr;
+              img.classList.toggle('opacity-100', isTarget);
+              img.classList.toggle('z-10', isTarget);
+              img.classList.toggle('opacity-0', !isTarget);
+              img.classList.toggle('z-0', !isTarget);
+              img.classList.toggle('pointer-events-none', !isTarget);
+            }
+
+            const activeRow = rows.find((row) => row.getAttribute('data-cat-index') === indexStr);
+            if (activeRow) {
+              const title = activeRow.getAttribute('data-title') || '';
+              const brands = activeRow.getAttribute('data-brands') || '';
+              const spec = activeRow.getAttribute('data-spec') || '';
+              const usage = activeRow.getAttribute('data-usage') || '';
+
+              if (previewTitle) previewTitle.textContent = title;
+              if (previewBrands) previewBrands.textContent = brands;
+              if (previewSpec) previewSpec.textContent = spec;
+              if (previewUsage) previewUsage.textContent = usage;
+              if (previewCta) {
+                previewCta.setAttribute('data-inquiry-item', `${title}（全部现货与今日批发价）`);
+              }
+            }
+          };
+
+          for (const row of rows) {
+            const idx = row.getAttribute('data-cat-index') || '';
+            row.addEventListener('mouseenter', () => {
+              activateCategory(idx);
+            });
+            row.addEventListener('focusin', () => {
+              activateCategory(idx);
+            });
+            row.addEventListener('click', (event) => {
+              const target = event.target;
+              if (target instanceof Element && target.closest('[data-open-inquiry]')) {
+                return;
+              }
+              activateCategory(idx);
+            });
+
+            const mobileToggleBtn = row.querySelector('[data-cat-mobile-toggle]');
+            const mobilePanel = row.querySelector('[data-cat-mobile-panel]');
+            const mobileIcon = row.querySelector('[data-cat-mobile-icon]');
+            if (mobileToggleBtn && mobilePanel) {
+              mobileToggleBtn.addEventListener('click', (event) => {
+                const target = event.target;
+                if (target instanceof Element && target.closest('[data-open-inquiry]')) {
+                  return;
+                }
+                const expanded = mobileToggleBtn.getAttribute('aria-expanded') === 'true';
+                mobileToggleBtn.setAttribute('aria-expanded', String(!expanded));
+                mobilePanel.classList.toggle('hidden', expanded);
+                if (mobileIcon) mobileIcon.textContent = expanded ? '+' : '−';
+                activateCategory(idx);
+              });
+            }
+          }
+        }
+
+        // 统一手风琴交互（采购指南与 FAQ 默认收起）
+        const accordionButtons = Array.from(
+          document.querySelectorAll('[data-accordion-toggle], [data-faq-toggle]')
+        );
+        for (const btn of accordionButtons) {
           btn.addEventListener('click', () => {
             const expanded = btn.getAttribute('aria-expanded') === 'true';
             const panelId = btn.getAttribute('aria-controls');
             const panel = panelId ? document.getElementById(panelId) : null;
-            const icon = btn.querySelector('[data-faq-icon]');
+            const icon = btn.querySelector('[data-accordion-icon], [data-faq-icon]');
 
             btn.setAttribute('aria-expanded', String(!expanded));
             if (panel) panel.classList.toggle('hidden', expanded);

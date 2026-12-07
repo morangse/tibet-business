@@ -11,17 +11,17 @@ interface Props {
 const {
   items = FAQ_ITEMS,
   showMoreLink = false,
-  eyebrow = 'B2B PROCUREMENT FAQ',
+  eyebrow = '采购与物流常见问题',
   heading = '采购、自提与物流常见问题',
 } = Astro.props;
 ---
 
-<section aria-label={heading} class="border-b border-ink bg-paper">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-ink">
+<section aria-label={heading} class="border-b border-hairline bg-paper">
+  <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
+    <div class="pb-6 border-b border-hairline flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
-        <p class="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">{eyebrow}</p>
-        <h2 class="mt-1.5 font-serif font-bold text-2xl sm:text-[1.875rem] tracking-tight text-ink">
+        <p class="text-xs text-ink-muted tracking-wider">{eyebrow}</p>
+        <h2 class="mt-2 font-serif font-semibold editorial-heading text-2xl sm:text-[2rem] text-ink">
           {heading}
         </h2>
       </div>
@@ -29,7 +29,7 @@ const {
         showMoreLink && (
           <a
             href={withBase('/delivery/')}
-            class="self-start md:self-auto px-4 py-2.5 border border-ink bg-paper hover:bg-ink hover:text-paper text-xs sm:text-sm font-medium text-ink transition-colors rounded-none whitespace-nowrap"
+            class="self-start md:self-auto text-xs sm:text-sm font-medium text-ink hover:text-cinnabar border-b border-hairline pb-1 transition-colors whitespace-nowrap"
           >
             查看全部配送规则与问答 →
           </a>
@@ -37,48 +37,37 @@ const {
       }
     </div>
 
-    <div class="mt-6 border border-ink bg-paper divide-y divide-rule">
+    <div class="border-b border-hairline divide-y divide-hairline">
       {
-        items.map((faq, idx) => {
-          const isFirst = idx === 0;
-          return (
-            <div class="faq-item">
-              <button
-                type="button"
-                data-faq-toggle
-                aria-expanded={isFirst ? 'true' : 'false'}
-                aria-controls={`${faq.id}-panel`}
-                class="w-full px-5 sm:px-6 py-5 text-left flex items-start justify-between gap-4 hover:bg-paper-alt/60 transition-colors cursor-pointer"
+        items.map((faq) => (
+          <div class="faq-item">
+            <button
+              type="button"
+              data-faq-toggle
+              aria-expanded="false"
+              aria-controls={`${faq.id}-panel`}
+              class="w-full py-5 text-left flex items-start justify-between gap-4 hover:bg-paper-alt/40 transition-colors cursor-pointer"
+            >
+              <span class="text-sm sm:text-base font-medium text-ink leading-snug">
+                {faq.question}
+              </span>
+              <span
+                data-faq-icon
+                aria-hidden="true"
+                class="font-mono text-base leading-none text-ink-muted shrink-0 pt-0.5"
               >
-                <span class="flex items-baseline gap-3">
-                  <span class="font-mono text-xs text-pepper tabular-nums shrink-0">
-                    Q.0{idx + 1}
-                  </span>
-                  <span class="text-sm sm:text-base font-semibold text-ink leading-snug">
-                    {faq.question}
-                  </span>
-                </span>
-                <span
-                  data-faq-icon
-                  aria-hidden="true"
-                  class="font-mono text-base leading-none text-ink shrink-0 pt-0.5"
-                >
-                  {isFirst ? '−' : '+'}
-                </span>
-              </button>
-              <div
-                id={`${faq.id}-panel`}
-                data-faq-panel
-                class:list={[
-                  'px-5 sm:px-6 pb-5 pl-12 sm:pl-14 text-xs sm:text-sm text-ink-muted leading-relaxed',
-                  !isFirst && 'hidden',
-                ]}
-              >
-                <p>{faq.answer}</p>
-              </div>
+                +
+              </span>
+            </button>
+            <div
+              id={`${faq.id}-panel`}
+              data-faq-panel
+              class="hidden pb-5 pr-8 text-xs sm:text-sm text-ink-muted leading-relaxed"
+            >
+              <p>{faq.answer}</p>
             </div>
-          );
-        })
+          </div>
+        ))
       }
     </div>
   </div>

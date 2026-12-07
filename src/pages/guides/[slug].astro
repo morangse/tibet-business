@@ -58,42 +58,44 @@ const breadcrumbJsonLd = {
   activeNav="guides"
   extraJsonLd={[articleJsonLd, breadcrumbJsonLd]}
 >
-  <article class="border-b border-ink bg-paper">
-    <div class="bg-paper-alt border-b border-ink">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <nav aria-label="面包屑导航" class="font-mono text-xs text-ink-muted flex flex-wrap items-center gap-2">
-          <a href={withBase('/')} class="hover:text-pepper">首页</a>
+  <article class="border-b border-hairline bg-paper">
+    <div class="bg-paper-alt border-b border-hairline">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14">
+        <nav aria-label="面包屑导航" class="text-xs text-ink-muted flex flex-wrap items-center gap-2">
+          <a href={withBase('/')} class="hover:text-cinnabar transition-colors">首页</a>
           <span>/</span>
-          <a href={withBase('/guides/')} class="hover:text-pepper">采购指南</a>
+          <a href={withBase('/guides/')} class="hover:text-cinnabar transition-colors">采购指南</a>
           <span>/</span>
-          <span class="text-ink">{article.code}</span>
+          <span class="text-ink">{article.category}</span>
         </nav>
 
-        <div class="mt-4 flex flex-wrap items-center gap-3 text-xs font-mono">
-          <span class="px-2 py-0.5 border border-ink bg-paper text-pepper">{article.category}</span>
-          <span class="text-ink-muted tabular-nums">发布日期：{article.publishedAt}</span>
-          <span class="text-ink-muted tabular-nums">阅读：{article.readingTime}</span>
+        <div class="mt-4 flex flex-wrap items-center gap-3 text-xs">
+          <span class="px-2.5 py-0.5 border border-hairline bg-paper text-cinnabar">{article.category}</span>
+          <span class="font-mono text-ink-muted tabular-nums">发布日期：{article.publishedAt}</span>
+          <span class="font-mono text-ink-muted tabular-nums">阅读：{article.readingTime}</span>
         </div>
 
-        <h1 class="mt-4 font-serif font-bold text-2xl sm:text-4xl text-ink leading-tight">
+        <h1 class="mt-4 font-serif font-bold editorial-heading text-2xl sm:text-4xl text-ink leading-tight">
           {article.title}
         </h1>
-        <p class="mt-4 text-sm sm:text-base text-ink-muted leading-relaxed border-l-2 border-pepper pl-4">
+        <p class="mt-4 text-sm sm:text-base text-ink-muted leading-relaxed border-l-2 border-cinnabar pl-4">
           {article.summary}
         </p>
       </div>
     </div>
 
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-8">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14 space-y-8">
       {
         article.sections.map((section) => (
-          <section class="space-y-3 pb-6 border-b border-rule last:border-b-0">
-            <h2 class="font-serif font-bold text-xl sm:text-2xl text-ink">{section.heading}</h2>
+          <section class="space-y-3 pb-6 border-b border-hairline last:border-b-0">
+            <h2 class="font-serif font-semibold editorial-heading text-xl sm:text-2xl text-ink">
+              {section.heading}
+            </h2>
             {section.paragraphs.map((p) => (
               <p class="text-sm sm:text-[15px] text-ink-muted leading-relaxed">{p}</p>
             ))}
             {section.bullets && (
-              <ul class="mt-3 border border-ink bg-paper-alt/60 divide-y divide-rule">
+              <ul class="mt-3 border border-hairline bg-paper-alt/50 divide-y divide-hairline">
                 {section.bullets.map((bullet) => (
                   <li class="px-4 py-3 text-xs sm:text-sm text-ink leading-relaxed">{bullet}</li>
                 ))}
@@ -104,10 +106,10 @@ const breadcrumbJsonLd = {
       }
 
       <!-- 文末快速核价条 -->
-      <div class="border border-ink bg-paper-alt p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="border border-hairline bg-paper-alt p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p class="font-mono text-[11px] text-pepper">需要直接按这份参考配货核价</p>
-          <p class="mt-1 text-sm font-semibold text-ink">
+          <p class="text-xs text-cinnabar">需要直接按这份参考配货核价</p>
+          <p class="mt-1 text-sm font-medium text-ink">
             进入订货小程序看当日实价，或致电孙老板 / 王老板核对整单箱数
           </p>
         </div>
@@ -115,40 +117,40 @@ const breadcrumbJsonLd = {
           type="button"
           data-open-inquiry
           data-inquiry-item={article.title}
-          class="px-5 py-3 bg-pepper hover:bg-pepper-hover text-paper text-xs sm:text-sm font-medium transition-colors rounded-none cursor-pointer whitespace-nowrap"
+          class="px-5 py-3 bg-cinnabar hover:bg-cinnabar-hover text-paper text-xs sm:text-sm font-medium transition-colors rounded-none cursor-pointer whitespace-nowrap"
         >
-          打开小程序查今日价 ↗
+          打开小程序查今日价
         </button>
       </div>
 
       <!-- 上一篇 / 下一篇导航 -->
-      <nav aria-label="指南文章切换" class="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-ink">
-        <div class="border-r border-b border-ink p-4 bg-paper">
+      <nav aria-label="指南文章切换" class="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-hairline">
+        <div class="border-r border-b border-hairline p-4 bg-paper">
           {
             prevArticle ? (
-              <a href={getGuideUrl(prevArticle.slug)} class="block hover:text-pepper transition-colors">
-                <span class="font-mono text-[11px] text-ink-muted">← 上一篇</span>
-                <p class="mt-1 text-sm font-semibold text-ink">{prevArticle.title}</p>
+              <a href={getGuideUrl(prevArticle.slug)} class="block hover:text-cinnabar transition-colors">
+                <span class="text-[11px] text-ink-muted">← 上一篇</span>
+                <p class="mt-1 text-sm font-medium text-ink">{prevArticle.title}</p>
               </a>
             ) : (
-              <a href={withBase('/guides/')} class="block hover:text-pepper transition-colors">
-                <span class="font-mono text-[11px] text-ink-muted">← 返回列表</span>
-                <p class="mt-1 text-sm font-semibold text-ink">全部餐饮采购指南</p>
+              <a href={withBase('/guides/')} class="block hover:text-cinnabar transition-colors">
+                <span class="text-[11px] text-ink-muted">← 返回列表</span>
+                <p class="mt-1 text-sm font-medium text-ink">全部餐饮采购指南</p>
               </a>
             )
           }
         </div>
-        <div class="border-r border-b border-ink p-4 bg-paper sm:text-right">
+        <div class="border-r border-b border-hairline p-4 bg-paper sm:text-right">
           {
             nextArticle ? (
-              <a href={getGuideUrl(nextArticle.slug)} class="block hover:text-pepper transition-colors">
-                <span class="font-mono text-[11px] text-ink-muted">下一篇 →</span>
-                <p class="mt-1 text-sm font-semibold text-ink">{nextArticle.title}</p>
+              <a href={getGuideUrl(nextArticle.slug)} class="block hover:text-cinnabar transition-colors">
+                <span class="text-[11px] text-ink-muted">下一篇 →</span>
+                <p class="mt-1 text-sm font-medium text-ink">{nextArticle.title}</p>
               </a>
             ) : (
-              <a href={withBase('/categories/')} class="block hover:text-pepper transition-colors">
-                <span class="font-mono text-[11px] text-ink-muted">继续浏览 →</span>
-                <p class="mt-1 text-sm font-semibold text-ink">查看六大主营批发品类</p>
+              <a href={withBase('/categories/')} class="block hover:text-cinnabar transition-colors">
+                <span class="text-[11px] text-ink-muted">继续浏览 →</span>
+                <p class="mt-1 text-sm font-medium text-ink">查看六大主营批发品类</p>
               </a>
             )
           }

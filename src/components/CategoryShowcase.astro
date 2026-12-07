@@ -6,114 +6,209 @@ interface Props {
 }
 
 const { compact = false } = Astro.props;
+const firstCategory = MAJOR_CATEGORIES[0];
 ---
 
-<section id="categories" aria-label="六大主营品类与示意图" class="border-b border-ink">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-ink">
+<section id="categories" aria-label="六大主营品类画册" class="bg-paper border-b border-hairline">
+  <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+    <div class="pb-8 border-b border-hairline flex flex-col lg:flex-row lg:items-end justify-between gap-5">
       <div>
-        <p class="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
-          WHOLESALE CATEGORIES / 主营大类与实拍示意
-        </p>
-        <h2 class="mt-1.5 font-serif font-bold text-2xl sm:text-[1.875rem] tracking-tight text-ink">
-          六大主营品类供货结构
+        <p class="text-xs text-ink-muted tracking-wider">主营大类与现货名录</p>
+        <h2 class="mt-2 font-serif font-semibold editorial-heading text-3xl sm:text-[2.25rem] text-ink">
+          六大主营品类画册
         </h2>
       </div>
-      {
-        compact ? (
-          <a
-            href={withBase('/categories/')}
-            class="self-start lg:self-auto px-4 py-2.5 border border-ink bg-paper hover:bg-ink hover:text-paper text-xs sm:text-sm font-medium text-ink transition-colors rounded-none whitespace-nowrap"
-          >
-            查看全部品类与特色专场 →
-          </a>
-        ) : (
-          <span class="font-mono text-xs text-ink-muted">6 大主营类目 · 全品类按件出库</span>
-        )
-      }
+
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 lg:gap-6">
+        <p class="text-xs sm:text-[13px] text-ink-muted leading-relaxed max-w-md">
+          官网仅作大类货源与仓库实拍展示，数百款单品余量与当日批发价统一进微信小程序查看。
+        </p>
+        {
+          compact && (
+            <a
+              href={withBase('/categories/')}
+              class="self-start sm:self-auto text-xs sm:text-sm font-medium text-ink hover:text-cinnabar border-b border-hairline pb-1 transition-colors whitespace-nowrap shrink-0"
+            >
+              查看完整品类与特色专场 →
+            </a>
+          )
+        }
+      </div>
     </div>
 
-    <!-- 大仓无价展示说明条 -->
-    <div class="mt-5 px-4 py-3 border border-ink bg-paper-alt flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-      <p class="text-ink leading-relaxed">
-        官网仅按大类与实拍示意图展示主营货源，不逐个列举数百款单品；全部现货清单、具体规格与当日批发价统一进微信小程序或致电核单。
-      </p>
-      <button
-        type="button"
-        data-open-inquiry
-        data-inquiry-item="全品类现货清单与今日批发价"
-        class="self-start sm:self-auto font-mono text-pepper hover:underline underline-offset-4 shrink-0 cursor-pointer"
-      >
-        打开小程序看全部单品 ↗
-      </button>
-    </div>
+    <!-- 桌面端分栏交互画册 / 移动端图文展开 -->
+    <div data-cat-lookbook class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
+      <!-- 桌面端左侧：sticky 固定 4:3 大图展示框 -->
+      <div class="hidden lg:block lg:col-span-5 sticky top-24">
+        <div class="relative aspect-[4/3] overflow-hidden border border-hairline bg-paper-alt group">
+          {
+            MAJOR_CATEGORIES.map((cat, idx) => (
+              <img
+                src={cat.image}
+                alt={cat.imageAlt}
+                width="640"
+                height="480"
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                data-cat-preview-img={String(idx)}
+                class:list={[
+                  'absolute inset-0 w-full h-full object-cover block editorial-photo',
+                  idx === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none',
+                ]}
+              />
+            ))
+          }
+        </div>
 
-    <!-- 6 大类 3x2 建筑网格 -->
-    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-ink bg-paper">
-      {
-        MAJOR_CATEGORIES.map((cat) => (
-          <article class="border-r border-b border-ink flex flex-col justify-between bg-paper hover:bg-paper-alt/40 transition-colors">
-            <div>
-              <div class="relative aspect-[4/3] bg-paper-alt border-b border-rule overflow-hidden">
-                <img
-                  src={cat.image}
-                  alt={cat.imageAlt}
-                  width="640"
-                  height="480"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full h-full object-cover block"
-                />
-              </div>
+        <div class="pt-6 space-y-3">
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 data-cat-preview-title class="font-serif font-semibold editorial-heading text-2xl text-ink">
+              {firstCategory.name}
+            </h3>
+            <span data-cat-preview-brands class="text-xs text-ink-muted shrink-0">
+              {firstCategory.brands}
+            </span>
+          </div>
 
-              <div class="p-5 sm:p-6">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-semibold text-pepper tabular-nums">{cat.code}</span>
-                  <span class="font-mono text-[11px] text-ink-muted">{cat.brands}</span>
+          <div class="pt-3 border-t border-hairline flex items-baseline justify-between gap-4 text-xs">
+            <span class="text-ink-muted shrink-0">常见箱规</span>
+            <span data-cat-preview-spec class="font-mono text-ink text-right tabular-nums">
+              {firstCategory.specExample}
+            </span>
+          </div>
+
+          <div class="pt-3 border-t border-hairline flex items-baseline justify-between gap-4 text-xs">
+            <span class="text-ink-muted shrink-0">适用场景</span>
+            <span data-cat-preview-usage class="text-ink-muted text-right leading-relaxed">
+              {firstCategory.usage}
+            </span>
+          </div>
+
+          <div class="pt-2">
+            <button
+              type="button"
+              data-cat-preview-cta
+              data-open-inquiry
+              data-inquiry-item={`${firstCategory.name}（全部现货与今日批发价）`}
+              class="w-full py-3.5 bg-cinnabar hover:bg-cinnabar-hover text-paper text-sm font-medium tracking-wide transition-colors rounded-none cursor-pointer"
+            >
+              小程序查该类今日价
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：1px 横线分隔的六大品类目录 -->
+      <div class="lg:col-span-7 border-t border-hairline">
+        {
+          MAJOR_CATEGORIES.map((cat, idx) => (
+            <article
+              data-cat-row
+              data-cat-index={String(idx)}
+              data-active={idx === 0 ? 'true' : 'false'}
+              data-title={cat.name}
+              data-brands={cat.brands}
+              data-spec={cat.specExample}
+              data-usage={cat.usage}
+              class="relative border-b border-hairline transition-colors"
+            >
+              <span
+                aria-hidden="true"
+                class="cat-row-indicator absolute left-0 top-0 bottom-0 w-[2px] bg-cinnabar opacity-0 scale-y-0 transition-all duration-300 origin-top"
+              ></span>
+
+              <div class="py-6 sm:py-7 px-3 sm:px-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="space-y-1">
+                    <h3 class="font-serif font-semibold editorial-heading text-xl sm:text-2xl text-ink">
+                      {cat.name}
+                    </h3>
+                    <p class="text-xs text-ink-muted">{cat.brands}</p>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-cat-mobile-toggle
+                    aria-expanded={idx === 0 ? 'true' : 'false'}
+                    aria-controls={`cat-mobile-panel-${idx}`}
+                    aria-label={`展开或收起${cat.name}实拍图`}
+                    class="lg:hidden w-8 h-8 border border-hairline flex items-center justify-center font-mono text-sm text-ink shrink-0 cursor-pointer"
+                  >
+                    <span data-cat-mobile-icon aria-hidden="true">
+                      {idx === 0 ? '−' : '+'}
+                    </span>
+                  </button>
                 </div>
 
-                <h3 class="mt-2 font-serif font-bold text-xl text-ink">{cat.name}</h3>
-                <p class="mt-2 text-xs sm:text-[13px] text-ink-muted leading-relaxed">
+                <p class="mt-3 text-xs sm:text-sm text-ink-muted leading-relaxed">
                   {cat.shortDesc}
                 </p>
 
-                <div class="mt-4 flex flex-wrap gap-1.5">
-                  {cat.subItems.map((sub) => (
-                    <span class="px-2 py-1 border border-rule bg-paper-alt/70 text-[11px] text-ink">
-                      {sub}
-                    </span>
-                  ))}
+                <div class="mt-4 pt-3 border-t border-hairline flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 text-xs">
+                  <p class="text-ink/85">{cat.subItems.join(' · ')}</p>
+                  <p class="font-mono text-ink-muted tabular-nums shrink-0">常见箱规：{cat.specExample}</p>
                 </div>
 
-                <dl class="mt-4 pt-3 border-t border-rule space-y-1.5 text-xs">
-                  <div class="flex items-baseline justify-between gap-3">
-                    <dt class="text-ink-muted shrink-0">常见箱规</dt>
-                    <dd class="font-mono text-ink text-right tabular-nums">{cat.specExample}</dd>
-                  </div>
-                  {!compact && (
-                    <div class="flex items-baseline justify-between gap-3">
-                      <dt class="text-ink-muted shrink-0">适用场景</dt>
-                      <dd class="text-ink-muted text-right">{cat.usage}</dd>
-                    </div>
-                  )}
-                </dl>
+                <div class="hidden lg:flex mt-3.5 items-center justify-between gap-4 text-xs">
+                  <span class="text-ink-muted">{cat.usage}</span>
+                  <button
+                    type="button"
+                    data-open-inquiry
+                    data-inquiry-item={`${cat.name}（全部现货与今日批发价）`}
+                    class="text-cinnabar hover:underline underline-offset-4 cursor-pointer shrink-0 font-medium"
+                  >
+                    小程序查该类今日价 →
+                  </button>
+                </div>
               </div>
-            </div>
 
-            <div class="px-5 sm:px-6 pb-5 pt-3 border-t border-rule flex items-center justify-between gap-3">
-              <span class="font-mono text-[11px] text-ink-muted">小程序查明细</span>
-              <button
-                type="button"
-                data-open-inquiry
-                data-inquiry-item={`${cat.code} ${cat.name}（全部现货与今日批发价）`}
-                class="min-h-[40px] px-3.5 py-2 border border-ink bg-paper hover:bg-pepper hover:border-pepper hover:text-paper text-xs font-medium text-ink transition-colors rounded-none cursor-pointer whitespace-nowrap"
+              <!-- 移动端优雅降级：大图图文展开项 -->
+              <div
+                id={`cat-mobile-panel-${idx}`}
+                data-cat-mobile-panel
+                class:list={['lg:hidden px-3 pb-6 space-y-4', idx !== 0 && 'hidden']}
               >
-                去小程序查该类现货 ↗
-              </button>
-            </div>
-          </article>
-        ))
-      }
+                <div class="aspect-[4/3] overflow-hidden border border-hairline bg-paper-alt group">
+                  <img
+                    src={cat.image}
+                    alt={cat.imageAlt}
+                    width="640"
+                    height="480"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover block editorial-photo"
+                  />
+                </div>
+                <p class="text-xs text-ink-muted leading-relaxed">适用场景：{cat.usage}</p>
+                <button
+                  type="button"
+                  data-open-inquiry
+                  data-inquiry-item={`${cat.name}（全部现货与今日批发价）`}
+                  class="w-full py-3 bg-cinnabar hover:bg-cinnabar-hover text-paper text-xs font-medium tracking-wide transition-colors rounded-none cursor-pointer"
+                >
+                  小程序查该类今日价
+                </button>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- 核心流通大牌与高原特色货源脚注带 -->
+    <div class="mt-14 pt-8 border-t border-hairline grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-[13px]">
+      <div>
+        <p class="text-ink-muted">常备流通大牌</p>
+        <p class="mt-1.5 font-serif text-base text-ink">
+          海天 · 福临门 · 金砖 · 长添 · 刘氏 · 高金 · 美宁 · 宾太
+        </p>
+      </div>
+      <div>
+        <p class="text-ink-muted">高原特色与降本货源</p>
+        <p class="mt-1.5 font-serif text-base text-ink">
+          夏尔巴辣椒 · 藏式辣椒 · 手工粉条 · 菌汤包 · 鲜粉淀粉系列
+        </p>
+      </div>
     </div>
   </div>
 </section>

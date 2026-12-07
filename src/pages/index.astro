@@ -2,21 +2,18 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import CategoryShowcase from '../components/CategoryShowcase.astro';
-import BrandAndSpecialties from '../components/BrandAndSpecialties.astro';
-import ServiceScenarios from '../components/ServiceScenarios.astro';
-import AboutPreview from '../components/AboutPreview.astro';
 import WarehouseGallery from '../components/WarehouseGallery.astro';
-import FaqList from '../components/FaqList.astro';
+import ServiceScenarios from '../components/ServiceScenarios.astro';
+import ContactCtaBand from '../components/ContactCtaBand.astro';
 import {
   DELIVERY_MODES,
+  FACT_METRICS,
   FAQ_ITEMS,
   LOGISTICS_REGIONS,
   SITE_CONFIG,
   withBase,
 } from '../data/site';
 import { GUIDE_ARTICLES, getGuideUrl } from '../data/guides';
-
-const homeFaqItems = FAQ_ITEMS.slice(0, 4);
 
 const faqPageJsonLd = {
   '@context': 'https://schema.org',
@@ -36,123 +33,203 @@ const faqPageJsonLd = {
   title={SITE_CONFIG.title}
   description={SITE_CONFIG.description}
   activeNav="home"
+  transparentHero={true}
+  hideContactBand={true}
   extraJsonLd={[faqPageJsonLd]}
 >
+  <!-- 区块 1：全幅沉浸首屏（92vh 深色） -->
   <Hero />
+
+  <!-- 区块 2：核心体量背书带（浅米白 · 3 组超大衬线数字） -->
+  <section aria-label="核心体量与双点实力" class="bg-paper border-b border-hairline">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-hairline">
+        {
+          FACT_METRICS.map((m) => (
+            <div class="py-6 md:py-2 md:px-8 first:md:pl-0 last:md:pr-0">
+              <p class="text-xs text-ink-muted tracking-wider">{m.label}</p>
+              <p class="mt-3 font-serif font-bold editorial-heading text-4xl sm:text-5xl lg:text-[3.25rem] text-ink tabular-nums leading-none">
+                {m.value}
+              </p>
+              <p class="mt-3 text-xs sm:text-[13px] text-ink-muted leading-relaxed">{m.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块 3：六大主营品类分栏交互画册（浅米白） -->
   <CategoryShowcase compact={true} />
-  <BrandAndSpecialties />
-  <ServiceScenarios />
-  <AboutPreview />
+
+  <!-- 区块 4：大仓与整车实景画廊（深炭墨 #181614 锚点） -->
   <WarehouseGallery mode="featured" />
 
-  <!-- 自提、周边近距离配送与拉萨物流摘要条 -->
-  <section aria-label="自提、周边配送与拉萨物流" class="border-b border-ink bg-paper-alt">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-ink">
-        <div>
-          <p class="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
-            DELIVERY &amp; LOGISTICS / 自提与拉萨物流
-          </p>
-          <h2 class="mt-1.5 font-serif font-bold text-2xl sm:text-[1.875rem] tracking-tight text-ink">
-            双点自提、周边近距离配送与拉萨各大物流
-          </h2>
-        </div>
-        <a
-          href={withBase('/delivery/')}
-          class="self-start md:self-auto px-4 py-2.5 border border-ink bg-paper hover:bg-ink hover:text-paper text-xs sm:text-sm font-medium text-ink transition-colors rounded-none whitespace-nowrap"
-        >
-          查看完整配送与地市物流表 →
-        </a>
-      </div>
+  <!-- 区块 5：服务渠道、拉萨物流、手风琴指南问答与小程序查价收口（浅米白） -->
+  <section aria-label="服务渠道、物流配送与实时查价" class="bg-paper">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 space-y-16 sm:space-y-20">
+      <!-- 5A：四类餐饮配货场景 -->
+      <ServiceScenarios embedded={true} />
 
-      <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 border-t border-l border-ink bg-paper">
-        {
-          DELIVERY_MODES.map((mode) => (
-            <div class="border-r border-b border-ink p-5 sm:p-6 flex flex-col justify-between gap-4">
-              <div>
-                <div class="flex items-baseline gap-2.5 pb-3 border-b border-rule">
-                  <span class="font-mono text-xs font-semibold text-pepper tabular-nums">{mode.step}</span>
-                  <h3 class="font-serif font-bold text-lg text-ink">{mode.title}</h3>
+      <!-- 5B：双点自提、周边配送与拉萨各地市物流 -->
+      <div>
+        <div class="pb-6 border-b border-hairline flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-xs text-ink-muted tracking-wider">自提、周边配送与拉萨物流</p>
+            <h2 class="mt-2 font-serif font-semibold editorial-heading text-2xl sm:text-[2rem] text-ink">
+              双点自提、周边近距离配送与拉萨各大物流
+            </h2>
+          </div>
+          <a
+            href={withBase('/delivery/')}
+            class="self-start md:self-auto text-xs sm:text-sm font-medium text-ink hover:text-cinnabar border-b border-hairline pb-1 transition-colors whitespace-nowrap"
+          >
+            查看完整配送与地市物流表 →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 border-b border-hairline divide-y lg:divide-y-0 lg:divide-x divide-hairline">
+          {
+            DELIVERY_MODES.map((mode) => (
+              <div class="py-6 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between gap-3">
+                <div>
+                  <h3 class="font-serif font-semibold editorial-heading text-lg text-ink">
+                    {mode.title}
+                  </h3>
+                  <p class="mt-2.5 text-xs sm:text-[13px] font-medium text-ink/90 leading-relaxed">
+                    {mode.summary}
+                  </p>
                 </div>
-                <p class="mt-3 text-xs sm:text-[13px] font-medium text-ink leading-relaxed">{mode.summary}</p>
-                <ul class="mt-2.5 space-y-1.5 text-xs text-ink-muted leading-relaxed">
+                <ul class="space-y-1.5 text-xs text-ink-muted leading-relaxed">
                   {mode.details.map((line) => <li>{line}</li>)}
                 </ul>
               </div>
-            </div>
-          ))
-        }
-      </div>
-
-      <div class="mt-6 border border-ink bg-paper grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-rule">
-        {
-          LOGISTICS_REGIONS.map((item) => (
-            <div class="p-4">
-              <p class="font-mono text-[10px] text-pepper tabular-nums">{item.code}</p>
-              <p class="mt-1 text-sm font-semibold text-ink">{item.region}</p>
-              <p class="mt-1 text-[11px] text-ink-muted">{item.method}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 采购指南与选品参考短文 -->
-  <section aria-label="采购指南与选品参考" class="border-b border-ink bg-paper">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-ink">
-        <div>
-          <p class="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
-            PROCUREMENT GUIDES / 餐饮选品与配货指南
-          </p>
-          <h2 class="mt-1.5 font-serif font-bold text-2xl sm:text-[1.875rem] tracking-tight text-ink">
-            实用配货参考与采购问答文章
-          </h2>
+            ))
+          }
         </div>
-        <a
-          href={withBase('/guides/')}
-          class="self-start md:self-auto px-4 py-2.5 border border-ink bg-paper hover:bg-ink hover:text-paper text-xs sm:text-sm font-medium text-ink transition-colors rounded-none whitespace-nowrap"
-        >
-          查看全部采购指南 →
-        </a>
+
+        <div class="mt-8 border-t border-b border-hairline divide-y divide-hairline">
+          {
+            LOGISTICS_REGIONS.map((item) => (
+              <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
+                <p class="md:col-span-3 font-serif font-semibold text-base text-ink">{item.region}</p>
+                <p class="md:col-span-3 text-xs sm:text-[13px] text-cinnabar">{item.method}</p>
+                <p class="md:col-span-4 text-xs text-ink-muted leading-relaxed">{item.description}</p>
+                <p class="md:col-span-2 md:text-right text-xs text-ink-muted">{item.note}</p>
+              </div>
+            ))
+          }
+        </div>
       </div>
 
-      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 border-t border-l border-ink">
-        {
-          GUIDE_ARTICLES.map((guide) => (
-            <article class="border-r border-b border-ink p-5 sm:p-6 bg-paper hover:bg-paper-alt/60 transition-colors flex flex-col justify-between gap-4">
-              <div>
-                <div class="flex items-center justify-between gap-2 text-xs">
-                  <span class="font-mono text-pepper tabular-nums">
-                    {guide.code} · {guide.category}
-                  </span>
-                  <span class="font-mono text-[11px] text-ink-muted tabular-nums">{guide.readingTime}</span>
+      <!-- 5C：采购指南与常见问题手风琴折叠线框列表（默认收起） -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
+        <div class="lg:col-span-6">
+          <div class="pb-5 border-b border-hairline flex items-baseline justify-between gap-4">
+            <h2 class="font-serif font-semibold editorial-heading text-2xl text-ink">
+              采购指南
+            </h2>
+            <a
+              href={withBase('/guides/')}
+              class="text-xs text-ink-muted hover:text-cinnabar transition-colors"
+            >
+              全部指南 →
+            </a>
+          </div>
+
+          <div class="border-b border-hairline divide-y divide-hairline">
+            {
+              GUIDE_ARTICLES.map((guide) => (
+                <div>
+                  <button
+                    type="button"
+                    data-accordion-toggle
+                    aria-expanded="false"
+                    aria-controls={`guide-acc-${guide.slug}`}
+                    class="w-full py-4 text-left flex items-start justify-between gap-4 hover:bg-paper-alt/40 transition-colors cursor-pointer"
+                  >
+                    <span>
+                      <span class="block text-[11px] text-cinnabar mb-1">{guide.category}</span>
+                      <span class="block text-sm sm:text-[15px] font-medium text-ink leading-snug">
+                        {guide.title}
+                      </span>
+                    </span>
+                    <span
+                      data-accordion-icon
+                      aria-hidden="true"
+                      class="font-mono text-base text-ink-muted shrink-0 pt-0.5"
+                    >
+                      +
+                    </span>
+                  </button>
+                  <div
+                    id={`guide-acc-${guide.slug}`}
+                    class="hidden pb-5 pr-6 space-y-3 text-xs sm:text-[13px] text-ink-muted leading-relaxed"
+                  >
+                    <p>{guide.summary}</p>
+                    <a
+                      href={getGuideUrl(guide.slug)}
+                      class="inline-block text-xs font-medium text-cinnabar hover:underline underline-offset-4"
+                    >
+                      阅读全文 →
+                    </a>
+                  </div>
                 </div>
-                <h3 class="mt-2.5 font-serif font-bold text-lg sm:text-xl text-ink leading-snug">
-                  <a href={getGuideUrl(guide.slug)} class="hover:text-pepper transition-colors">
-                    {guide.title}
-                  </a>
-                </h3>
-                <p class="mt-2.5 text-xs sm:text-[13px] text-ink-muted leading-relaxed">
-                  {guide.summary}
-                </p>
-              </div>
-              <div class="pt-3 border-t border-rule flex items-center justify-between text-xs">
-                <span class="font-mono text-[11px] text-ink-muted tabular-nums">{guide.publishedAt}</span>
-                <a
-                  href={getGuideUrl(guide.slug)}
-                  class="font-medium text-ink hover:text-pepper transition-colors"
-                >
-                  阅读全文 →
-                </a>
-              </div>
-            </article>
-          ))
-        }
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="pb-5 border-b border-hairline flex items-baseline justify-between gap-4">
+            <h2 class="font-serif font-semibold editorial-heading text-2xl text-ink">
+              常见问题
+            </h2>
+            <a
+              href={withBase('/delivery/')}
+              class="text-xs text-ink-muted hover:text-cinnabar transition-colors"
+            >
+              配送与售后说明 →
+            </a>
+          </div>
+
+          <div class="border-b border-hairline divide-y divide-hairline">
+            {
+              FAQ_ITEMS.map((faq) => (
+                <div>
+                  <button
+                    type="button"
+                    data-accordion-toggle
+                    aria-expanded="false"
+                    aria-controls={`home-faq-${faq.id}`}
+                    class="w-full py-4 text-left flex items-start justify-between gap-4 hover:bg-paper-alt/40 transition-colors cursor-pointer"
+                  >
+                    <span class="text-sm sm:text-[15px] font-medium text-ink leading-snug">
+                      {faq.question}
+                    </span>
+                    <span
+                      data-accordion-icon
+                      aria-hidden="true"
+                      class="font-mono text-base text-ink-muted shrink-0 pt-0.5"
+                    >
+                      +
+                    </span>
+                  </button>
+                  <div
+                    id={`home-faq-${faq.id}`}
+                    class="hidden pb-5 pr-6 text-xs sm:text-[13px] text-ink-muted leading-relaxed"
+                  >
+                    <p>{faq.answer}</p>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
       </div>
+
+      <!-- 5D：微信小程序码、一键复制微信号与双老板实名对接收口 -->
+      <ContactCtaBand embedded={true} />
     </div>
   </section>
-
-  <FaqList items={homeFaqItems} showMoreLink={true} />
 </Layout>

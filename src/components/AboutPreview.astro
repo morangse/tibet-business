@@ -2,36 +2,34 @@
 import { SITE_CONFIG, withBase } from '../data/site';
 ---
 
-<section aria-label="关于润美调味品商行" class="border-b border-ink bg-paper-alt">
-  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
-    <div class="lg:col-span-6 px-4 py-10 sm:px-8 lg:px-10 lg:py-12 lg:border-r border-ink flex flex-col justify-between gap-6">
+<section aria-label="关于润美调味品商行" class="border-b border-hairline bg-paper-alt">
+  <div class="max-w-[1380px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+    <div class="lg:col-span-6 px-5 py-12 sm:px-8 lg:px-12 lg:py-16 lg:border-r border-hairline flex flex-col justify-between gap-6">
       <div>
-        <p class="font-mono text-[11px] tracking-[0.14em] text-pepper uppercase">
-          ABOUT RUNMEI / 扎根堆龙十二年
-        </p>
-        <h2 class="mt-2 font-serif font-bold text-2xl sm:text-[1.875rem] leading-snug text-ink">
+        <p class="text-xs text-cinnabar tracking-wider">扎根堆龙十二年</p>
+        <h2 class="mt-2 font-serif font-semibold editorial-heading text-2xl sm:text-[2rem] leading-snug text-ink">
           东嘎市场双间实体门面，背后是柳东路 1200㎡ 现货大仓
         </h2>
         <div class="mt-4 space-y-3 text-xs sm:text-sm text-ink-muted leading-relaxed">
           <p>
-            润美在拉萨堆龙做了十二年调味品与粮油批发生意。不靠花哨包装，靠的就是货真价实、旺季不断货、有问题直接找得到人。
+            润美在拉萨堆龙做了十二年调味品与粮油批发生意。靠的是货真价实、旺季不断货、有问题直接找得到人。
           </p>
           <p>
             日常看样补货、新店挑品直接到东嘎农贸批发市场 7-101、7-102 门面找王老板；整车整托大宗装车、长途发地市物流直接到堆龙柳东路三彪门窗 15 号仓库找孙老板，两边联动配货。
           </p>
         </div>
 
-        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-ink bg-paper">
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-hairline bg-paper">
           {
             SITE_CONFIG.contacts.map((c) => (
-              <div class="border-r border-b border-ink p-4">
+              <div class="border-r border-b border-hairline p-4">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] text-pepper">{c.role}</span>
-                  <span class="text-xs font-semibold text-ink">{c.name}</span>
+                  <span class="text-[11px] text-cinnabar">{c.role}</span>
+                  <span class="text-xs font-medium text-ink">{c.name}</span>
                 </div>
                 <a
                   href={c.phoneHref}
-                  class="mt-1.5 block font-mono text-base font-bold text-ink hover:text-pepper tabular-nums"
+                  class="mt-1.5 block font-serif font-semibold text-base text-ink hover:text-cinnabar tabular-nums"
                 >
                   {c.phoneDisplay}
                 </a>
@@ -45,15 +43,15 @@ import { SITE_CONFIG, withBase } from '../data/site';
       <div class="flex flex-wrap items-center gap-3">
         <a
           href={withBase('/about/')}
-          class="px-5 py-3 border border-ink bg-paper hover:bg-ink hover:text-paper text-xs sm:text-sm font-medium text-ink transition-colors rounded-none"
+          class="px-5 py-3 border border-hairline bg-paper hover:bg-charcoal hover:text-paper text-xs sm:text-sm font-medium text-ink transition-colors rounded-none"
         >
           查看完整商行介绍与大仓实景 →
         </a>
       </div>
     </div>
 
-    <div class="lg:col-span-6 flex flex-col border-t lg:border-t-0 border-ink bg-paper">
-      <div class="flex-1 overflow-hidden">
+    <div class="lg:col-span-6 flex flex-col border-t lg:border-t-0 border-hairline bg-paper">
+      <div class="flex-1 overflow-hidden group">
         <img
           src={SITE_CONFIG.storefrontImage}
           alt="堆龙润美调味品商行东嘎农贸批发市场 7-101 与 7-102 实体门面实拍"
@@ -61,12 +59,12 @@ import { SITE_CONFIG, withBase } from '../data/site';
           height="768"
           loading="lazy"
           decoding="async"
-          class="w-full h-[260px] sm:h-[360px] lg:h-full object-cover block"
+          class="w-full h-[260px] sm:h-[360px] lg:h-full object-cover block editorial-photo"
         />
       </div>
-      <div class="border-t border-rule px-4 sm:px-6 py-3 bg-paper flex flex-wrap items-center justify-between gap-2">
+      <div class="border-t border-hairline px-5 sm:px-6 py-3.5 bg-paper flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs text-ink-muted">{SITE_CONFIG.storefrontAddress}</span>
-        <span class="font-mono text-[11px] text-ink tabular-nums">STOREFRONT · 7-101 / 7-102</span>
+        <span class="font-mono text-[11px] text-ink tabular-nums">7-101 · 7-102</span>
       </div>
     </div>
   </div>

@@ -5,33 +5,28 @@ const featuredPhotos = REGIONAL_SPECIALTIES.filter((item) => Boolean(item.image)
 const textSpecialties = REGIONAL_SPECIALTIES.filter((item) => !item.image);
 ---
 
-<section id="specialties" aria-label="主营大牌与区域特色专场" class="border-b border-ink">
+<section id="specialties" aria-label="主营大牌与区域特色专场" class="border-b border-hairline bg-paper">
   <!-- 上半区：流通大牌采购名录矩阵 -->
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-ink">
+  <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
+    <div class="pb-6 border-b border-hairline flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
-        <p class="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
-          SECTION 02 / DISTRIBUTED BRANDS
-        </p>
-        <h2 class="mt-1.5 font-serif font-bold text-2xl sm:text-[1.75rem] tracking-tight text-ink">
-          主营流通大牌名录
+        <p class="text-xs text-ink-muted tracking-wider">流通大牌名录</p>
+        <h2 class="mt-2 font-serif font-semibold editorial-heading text-2xl sm:text-[2rem] text-ink">
+          主营流通大牌整箱直批
         </h2>
       </div>
       <p class="text-xs sm:text-sm text-ink-muted">
-        常销一线餐饮调味与肉类罐头整箱直批 · 全品按件出库不拆零
+        常销一线餐饮调味与肉类罐头 · 全品按件出库不拆零
       </p>
     </div>
 
-    <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 border-t border-l border-ink">
+    <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 border-t border-l border-hairline">
       {
         BRAND_MATRIX.map((brand) => (
-          <div class="border-r border-b border-ink bg-paper hover:bg-paper-alt transition-colors p-4 sm:p-5 flex flex-col justify-between min-h-[112px]">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-[11px] text-pepper tabular-nums">{brand.code}</span>
-              <span class="font-mono text-[10px] text-ink-muted tracking-wider">整箱现货</span>
-            </div>
+          <div class="border-r border-b border-hairline bg-paper hover:bg-paper-alt/50 transition-colors p-5 sm:p-6 flex flex-col justify-between min-h-[116px]">
+            <span class="text-[11px] text-cinnabar tracking-wider">整箱现货</span>
             <div class="mt-4">
-              <p class="font-serif font-bold text-lg sm:text-xl text-ink">{brand.name}</p>
+              <p class="font-serif font-semibold editorial-heading text-lg sm:text-xl text-ink">{brand.name}</p>
               <p class="mt-1 text-xs text-ink-muted leading-snug">{brand.category}</p>
             </div>
           </div>
@@ -41,14 +36,12 @@ const textSpecialties = REGIONAL_SPECIALTIES.filter((item) => !item.image);
   </div>
 
   <!-- 下半区：区域特色畅销货源条带 -->
-  <div class="bg-paper-alt border-t border-ink">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-ink">
+  <div class="bg-paper-alt border-t border-hairline">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
+      <div class="pb-6 border-b border-hairline flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <p class="font-mono text-[11px] tracking-[0.14em] text-pepper uppercase">
-            REGIONAL SPECIALTIES / 高原畅销与降本货源
-          </p>
-          <h2 class="mt-1.5 font-serif font-bold text-2xl sm:text-[1.75rem] tracking-tight text-ink">
+          <p class="text-xs text-cinnabar tracking-wider">高原畅销与降本货源</p>
+          <h2 class="mt-2 font-serif font-semibold editorial-heading text-2xl sm:text-[2rem] text-ink">
             区域特色畅销货源
           </h2>
         </div>
@@ -57,13 +50,12 @@ const textSpecialties = REGIONAL_SPECIALTIES.filter((item) => !item.image);
         </p>
       </div>
 
-      <div class="mt-6 border border-ink bg-paper">
-        <!-- 实拍双栏特色重点货品 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-ink border-b border-ink">
+      <div class="mt-8 border border-hairline bg-paper">
+        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-hairline border-b border-hairline">
           {
             featuredPhotos.map((item) => (
               <article class="flex flex-col sm:flex-row items-stretch">
-                <div class="sm:w-44 md:w-48 lg:w-52 bg-paper-alt border-b sm:border-b-0 sm:border-r border-rule shrink-0 overflow-hidden">
+                <div class="sm:w-44 md:w-48 lg:w-56 bg-paper-alt border-b sm:border-b-0 sm:border-r border-hairline shrink-0 overflow-hidden group">
                   <img
                     src={item.image}
                     alt={`${item.name} 整箱批发实拍`}
@@ -71,30 +63,27 @@ const textSpecialties = REGIONAL_SPECIALTIES.filter((item) => !item.image);
                     height="420"
                     loading="lazy"
                     decoding="async"
-                    class="w-full h-48 sm:h-full object-cover block"
+                    class="w-full h-48 sm:h-full object-cover block editorial-photo"
                   />
                 </div>
-                <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                <div class="p-6 flex-1 flex flex-col justify-between gap-4">
                   <div>
-                    <div class="flex items-center justify-between gap-2 text-xs">
-                      <span class="font-mono text-pepper tabular-nums">{item.code}</span>
-                      <span class="font-mono text-ink-muted tabular-nums">{item.spec}</span>
-                    </div>
-                    <h3 class="mt-2 font-serif font-bold text-xl text-ink">{item.name}</h3>
-                    <p class="mt-1 text-xs font-medium text-ink">{item.highlight}</p>
+                    <p class="font-mono text-xs text-ink-muted tabular-nums">{item.spec}</p>
+                    <h3 class="mt-2 font-serif font-semibold editorial-heading text-xl text-ink">{item.name}</h3>
+                    <p class="mt-1 text-xs font-medium text-cinnabar">{item.highlight}</p>
                     <p class="mt-2.5 text-xs sm:text-[13px] text-ink-muted leading-relaxed">
                       {item.description}
                     </p>
                   </div>
-                  <div class="pt-3 border-t border-rule flex items-center justify-between">
-                    <span class="font-mono text-[11px] text-ink-muted">大仓整件现货</span>
+                  <div class="pt-3 border-t border-hairline flex items-center justify-between">
+                    <span class="text-[11px] text-ink-muted">大仓整件现货</span>
                     <button
                       type="button"
                       data-open-inquiry
                       data-inquiry-item={`${item.name}（${item.spec}）`}
-                      class="px-3.5 py-2 border border-ink bg-paper hover:bg-pepper hover:border-pepper hover:text-paper text-xs font-medium text-ink transition-colors rounded-none cursor-pointer"
+                      class="px-4 py-2 border border-hairline bg-paper hover:bg-cinnabar hover:border-cinnabar hover:text-paper text-xs font-medium text-ink transition-colors rounded-none cursor-pointer"
                     >
-                      查今日价 ↗
+                      查今日价 →
                     </button>
                   </div>
                 </div>
@@ -103,31 +92,27 @@ const textSpecialties = REGIONAL_SPECIALTIES.filter((item) => !item.image);
           }
         </div>
 
-        <!-- 文字规格三栏特色专场 -->
-        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-ink">
+        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-hairline">
           {
             textSpecialties.map((item) => (
-              <article class="p-5 sm:p-6 flex flex-col justify-between gap-4 hover:bg-paper-alt/60 transition-colors">
+              <article class="p-6 flex flex-col justify-between gap-4 hover:bg-paper-alt/40 transition-colors">
                 <div>
-                  <div class="flex items-center justify-between gap-2 text-xs">
-                    <span class="font-mono text-pepper tabular-nums">{item.code}</span>
-                    <span class="font-mono text-ink-muted tabular-nums">{item.spec}</span>
-                  </div>
-                  <h3 class="mt-2.5 font-serif font-bold text-xl text-ink">{item.name}</h3>
-                  <p class="mt-1 text-xs font-medium text-ink">{item.highlight}</p>
+                  <p class="font-mono text-xs text-ink-muted tabular-nums">{item.spec}</p>
+                  <h3 class="mt-2 font-serif font-semibold editorial-heading text-xl text-ink">{item.name}</h3>
+                  <p class="mt-1 text-xs font-medium text-cinnabar">{item.highlight}</p>
                   <p class="mt-2.5 text-xs sm:text-[13px] text-ink-muted leading-relaxed">
                     {item.description}
                   </p>
                 </div>
-                <div class="pt-3 border-t border-rule flex items-center justify-between">
-                  <span class="font-mono text-[11px] text-ink-muted">区域特色走量款</span>
+                <div class="pt-3 border-t border-hairline flex items-center justify-between">
+                  <span class="text-[11px] text-ink-muted">区域特色走量款</span>
                   <button
                     type="button"
                     data-open-inquiry
                     data-inquiry-item={`${item.name}（${item.spec}）`}
-                    class="px-3.5 py-2 border border-ink bg-paper hover:bg-pepper hover:border-pepper hover:text-paper text-xs font-medium text-ink transition-colors rounded-none cursor-pointer"
+                    class="px-4 py-2 border border-hairline bg-paper hover:bg-cinnabar hover:border-cinnabar hover:text-paper text-xs font-medium text-ink transition-colors rounded-none cursor-pointer"
                   >
-                    查今日价 ↗
+                    查今日价 →
                   </button>
                 </div>
               </article>

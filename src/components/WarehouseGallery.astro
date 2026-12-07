@@ -6,65 +6,226 @@ interface Props {
 }
 
 const { mode = 'featured' } = Astro.props;
-const featuredList = [WAREHOUSE_GALLERY[0], WAREHOUSE_GALLERY[3], WAREHOUSE_GALLERY[2]];
-const displayList = mode === 'full' ? WAREHOUSE_GALLERY : featuredList;
+const mainWarehouse = WAREHOUSE_GALLERY[0];
+const storefront = WAREHOUSE_GALLERY[1];
+const truckUnload = WAREHOUSE_GALLERY[2];
+const saucePallet = WAREHOUSE_GALLERY[3];
+const oilSugarWall = WAREHOUSE_GALLERY[4];
+const dryGoodsZone = WAREHOUSE_GALLERY[5];
 ---
 
-<section id="warehouse" aria-label="1200㎡大仓与实体门面实景画廊" class="border-b border-ink bg-paper">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-ink">
+<section
+  id="warehouse"
+  aria-label="1200㎡大仓与实体门面实景画廊"
+  class="bg-charcoal text-paper border-b border-hairline-dark"
+>
+  <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+    <div class="pb-8 border-b border-hairline-dark flex flex-col md:flex-row md:items-end justify-between gap-5">
       <div>
-        <p class="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
-          WAREHOUSE PHOTO ESSAY / 实景画廊
-        </p>
-        <h2 class="mt-1.5 font-serif font-bold text-2xl sm:text-[1.875rem] tracking-tight text-ink">
-          1200㎡ 大仓现货与整车到货实景
+        <div class="flex items-center gap-3">
+          <span class="w-6 h-px bg-cinnabar shrink-0" aria-hidden="true"></span>
+          <p class="text-xs text-paper/70 tracking-wider">实体仓配实录</p>
+        </div>
+        <h2 class="mt-2 font-serif font-semibold editorial-heading text-3xl sm:text-[2.35rem] text-paper">
+          大仓通道、整车卸货与东嘎门面实景
         </h2>
       </div>
+
       {
         mode === 'featured' ? (
           <a
             href={withBase('/about/')}
-            class="self-start md:self-auto px-4 py-2.5 border border-ink bg-paper hover:bg-ink hover:text-paper text-xs sm:text-sm font-medium text-ink transition-colors rounded-none whitespace-nowrap"
+            class="self-start md:self-auto text-xs sm:text-sm text-paper/80 hover:text-paper border-b border-hairline-dark pb-1 transition-colors whitespace-nowrap"
           >
-            查看全部 6 组大仓与门面实拍 →
+            查看全部六组实景与商行介绍 →
           </a>
         ) : (
-          <span class="font-mono text-xs text-ink-muted">柳东路 15 号仓 &amp; 东嘎 7-101/102 门面实拍</span>
+          <span class="text-xs text-paper/65">柳东路 15 号 1200㎡ 大仓与东嘎 7-101 · 7-102 门面实拍</span>
         )
       }
     </div>
 
-    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-ink bg-paper">
-      {
-        displayList.map((photo) => (
-          <figure class="border-r border-b border-ink flex flex-col bg-paper">
-            <div class="aspect-[4/3] bg-paper-deep border-b border-rule overflow-hidden">
+    <!-- 第一行：非对称一大两小杂志网格 -->
+    <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+      <figure class="lg:col-span-7 flex flex-col">
+        <div class="aspect-[4/3] lg:aspect-[5/6] overflow-hidden border border-hairline-dark bg-charcoal-soft group">
+          <img
+            src={mainWarehouse.image}
+            alt={`${mainWarehouse.title} — ${mainWarehouse.caption}`}
+            width={mainWarehouse.width}
+            height={mainWarehouse.height}
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover block editorial-photo"
+          />
+        </div>
+        <figcaption class="pt-4">
+          <h3 class="font-serif font-semibold editorial-heading text-lg sm:text-xl text-paper">
+            {mainWarehouse.title}
+          </h3>
+          <p class="mt-1.5 text-xs sm:text-[13px] text-paper/70 leading-relaxed">
+            {mainWarehouse.caption}
+          </p>
+        </figcaption>
+      </figure>
+
+      <div class="lg:col-span-5 flex flex-col justify-between gap-8">
+        <figure class="flex flex-col">
+          <div class="aspect-[4/3] overflow-hidden border border-hairline-dark bg-charcoal-soft group">
+            <img
+              src={truckUnload.image}
+              alt={`${truckUnload.title} — ${truckUnload.caption}`}
+              width={truckUnload.width}
+              height={truckUnload.height}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover block editorial-photo"
+            />
+          </div>
+          <figcaption class="pt-4">
+            <h3 class="font-serif font-semibold editorial-heading text-lg text-paper">
+              {truckUnload.title}
+            </h3>
+            <p class="mt-1.5 text-xs sm:text-[13px] text-paper/70 leading-relaxed">
+              {truckUnload.caption}
+            </p>
+          </figcaption>
+        </figure>
+
+        <figure class="flex flex-col">
+          <div class="aspect-[4/3] overflow-hidden border border-hairline-dark bg-charcoal-soft group">
+            <img
+              src={saucePallet.image}
+              alt={`${saucePallet.title} — ${saucePallet.caption}`}
+              width={saucePallet.width}
+              height={saucePallet.height}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover block editorial-photo"
+            />
+          </div>
+          <figcaption class="pt-4">
+            <h3 class="font-serif font-semibold editorial-heading text-lg text-paper">
+              {saucePallet.title}
+            </h3>
+            <p class="mt-1.5 text-xs sm:text-[13px] text-paper/70 leading-relaxed">
+              {saucePallet.caption}
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- 第二行：宽幅图文交错展示 -->
+    {
+      mode === 'featured' ? (
+        <div class="mt-12 lg:mt-16 pt-12 lg:pt-16 border-t border-hairline-dark grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          <div class="lg:col-span-8">
+            <div class="aspect-[16/10] overflow-hidden border border-hairline-dark bg-charcoal-soft group">
               <img
-                src={photo.image}
-                alt={`${photo.title} — ${photo.caption}`}
-                width={photo.width}
-                height={photo.height}
+                src={storefront.image}
+                alt={`${storefront.title} — ${storefront.caption}`}
+                width={storefront.width}
+                height={storefront.height}
                 loading="lazy"
                 decoding="async"
-                class="w-full h-full object-cover block"
+                class="w-full h-full object-cover block editorial-photo"
               />
             </div>
-            <figcaption class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-semibold text-pepper tabular-nums">{photo.fig}</span>
-                  <span class="font-mono text-[10px] tracking-wider text-ink-muted">{photo.meta}</span>
-                </div>
-                <h3 class="mt-2 font-serif font-bold text-lg text-ink">{photo.title}</h3>
-                <p class="mt-2 text-xs sm:text-[13px] text-ink-muted leading-relaxed">
-                  {photo.caption}
-                </p>
+          </div>
+
+          <div class="lg:col-span-4 space-y-4">
+            <p class="text-xs text-cinnabar tracking-wider">东嘎实体门面 · 7-101 / 7-102</p>
+            <h3 class="font-serif font-semibold editorial-heading text-2xl text-paper leading-snug">
+              {storefront.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-paper/75 leading-relaxed">
+              {storefront.caption}
+            </p>
+            <div class="pt-2">
+              <a
+                href={withBase('/about/')}
+                class="inline-block text-xs sm:text-sm text-paper/85 hover:text-paper border-b border-hairline-dark pb-1 transition-colors"
+              >
+                了解前店后仓十二年历程 →
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div class="mt-12 pt-12 border-t border-hairline-dark grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+            <figure class="lg:col-span-5 flex flex-col">
+              <div class="aspect-[4/3] overflow-hidden border border-hairline-dark bg-charcoal-soft group">
+                <img
+                  src={dryGoodsZone.image}
+                  alt={`${dryGoodsZone.title} — ${dryGoodsZone.caption}`}
+                  width={dryGoodsZone.width}
+                  height={dryGoodsZone.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover block editorial-photo"
+                />
               </div>
-            </figcaption>
-          </figure>
-        ))
-      }
-    </div>
+              <figcaption class="pt-4">
+                <h3 class="font-serif font-semibold editorial-heading text-lg text-paper">
+                  {dryGoodsZone.title}
+                </h3>
+                <p class="mt-1.5 text-xs sm:text-[13px] text-paper/70 leading-relaxed">
+                  {dryGoodsZone.caption}
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure class="lg:col-span-7 flex flex-col">
+              <div class="aspect-[16/10] overflow-hidden border border-hairline-dark bg-charcoal-soft group">
+                <img
+                  src={storefront.image}
+                  alt={`${storefront.title} — ${storefront.caption}`}
+                  width={storefront.width}
+                  height={storefront.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover block editorial-photo"
+                />
+              </div>
+              <figcaption class="pt-4">
+                <h3 class="font-serif font-semibold editorial-heading text-lg sm:text-xl text-paper">
+                  {storefront.title}
+                </h3>
+                <p class="mt-1.5 text-xs sm:text-[13px] text-paper/70 leading-relaxed">
+                  {storefront.caption}
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="mt-12 pt-12 border-t border-hairline-dark grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            <div class="lg:col-span-8">
+              <div class="aspect-[16/9] overflow-hidden border border-hairline-dark bg-charcoal-soft group">
+                <img
+                  src={oilSugarWall.image}
+                  alt={`${oilSugarWall.title} — ${oilSugarWall.caption}`}
+                  width={oilSugarWall.width}
+                  height={oilSugarWall.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover block editorial-photo"
+                />
+              </div>
+            </div>
+            <div class="lg:col-span-4 space-y-3">
+              <p class="text-xs text-cinnabar tracking-wider">大宗常备库存</p>
+              <h3 class="font-serif font-semibold editorial-heading text-2xl text-paper leading-snug">
+                {oilSugarWall.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-paper/75 leading-relaxed">
+                {oilSugarWall.caption}
+              </p>
+            </div>
+          </div>
+        </>
+      )
+    }
   </div>
 </section>

@@ -1,101 +1,102 @@
 ---
-import { FACT_METRICS, HERO_DATA, SITE_CONFIG, withBase } from '../data/site';
+import { HERO_DATA, SITE_CONFIG } from '../data/site';
+
+const [sunBoss, wangBoss] = SITE_CONFIG.contacts;
 ---
 
-<section aria-label="堆龙润美十二年大仓概览" class="border-b border-ink">
-  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
-    <!-- 左侧：标题、事实说明、核心按钮与双址摘要 -->
-    <div class="lg:col-span-5 px-4 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12 lg:border-r border-rule flex flex-col justify-between">
-      <div>
-        <div class="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-rule">
-          <span class="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
-            {HERO_DATA.eyebrow}
-          </span>
-          <span class="font-mono text-[11px] text-pepper tracking-wider">1200㎡ 现货直批</span>
+<section
+  aria-label="堆龙润美十二年大仓概览"
+  class="relative min-h-[92vh] bg-charcoal text-paper overflow-hidden flex flex-col justify-end border-b border-hairline-dark"
+>
+  <!-- 全幅大仓实拍底图 -->
+  <img
+    src={HERO_DATA.image}
+    alt={HERO_DATA.imageAlt}
+    width="1024"
+    height="766"
+    loading="eager"
+    decoding="async"
+    fetchpriority="high"
+    class="absolute inset-0 w-full h-full object-cover object-center editorial-photo"
+  />
+
+  <!-- 深炭墨分层遮罩：保障首屏大字与透明导航高对比度 -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0"
+    style="background: linear-gradient(180deg, rgba(24,22,20,0.68) 0%, rgba(24,22,20,0.22) 42%, rgba(24,22,20,0.92) 100%);"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0"
+    style="background: linear-gradient(90deg, rgba(24,22,20,0.72) 0%, rgba(24,22,20,0.28) 55%, rgba(24,22,20,0.45) 100%);"
+  ></div>
+
+  <!-- 底部锚定图文区 -->
+  <div class="relative z-10 max-w-[1380px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-32 pb-12 sm:pb-16 lg:pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+      <!-- 左下角：藏文眉标、宋体主标题与双实体点位 -->
+      <div class="lg:col-span-8">
+        <div class="flex items-center gap-3">
+          <span class="w-7 h-px bg-cinnabar shrink-0" aria-hidden="true"></span>
+          <p class="text-sm sm:text-base text-paper/85 tracking-wide">
+            {SITE_CONFIG.tibetanName}
+          </p>
         </div>
 
-        <h1 class="font-serif font-bold text-[1.875rem] sm:text-[2.375rem] lg:text-[2.5rem] xl:text-[2.75rem] leading-[1.18] tracking-tight text-ink">
+        <h1 class="mt-4 font-serif font-bold editorial-heading text-[2rem] sm:text-[2.75rem] lg:text-[3.35rem] xl:text-[3.75rem] leading-[1.16] text-paper">
           {HERO_DATA.headline}
         </h1>
 
-        <div class="mt-5 space-y-2.5 text-sm sm:text-[15px] leading-relaxed text-ink-muted">
-          {HERO_DATA.facts.map((line) => <p>{line}</p>)}
+        <p class="mt-5 max-w-2xl text-sm sm:text-[15px] text-paper/75 leading-relaxed">
+          {HERO_DATA.facts[0]}
+        </p>
+
+        <div class="mt-8 pt-6 border-t border-hairline-dark grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-8">
+          <div>
+            <p class="text-xs text-paper/60 tracking-wide">东嘎实体门面</p>
+            <p class="mt-1.5 font-serif font-semibold text-base sm:text-lg text-paper">
+              东嘎农贸批发市场 7-101 · 7-102
+            </p>
+            <p class="mt-1 text-xs text-paper/65">现场看样 · 门店提货 · 新店配货</p>
+          </div>
+
+          <div>
+            <p class="text-xs text-paper/60 tracking-wide">1200㎡ 独立大仓</p>
+            <p class="mt-1.5 font-serif font-semibold text-base sm:text-lg text-paper">
+              柳东路三彪门窗 15 号仓库
+            </p>
+            <p class="mt-1 text-xs text-paper/65">整车直发 · 整托装车 · 各地市物流</p>
+          </div>
         </div>
+      </div>
 
-        <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <button
-            type="button"
-            data-open-inquiry
-            data-inquiry-item=""
-            class="px-5 py-3.5 bg-pepper hover:bg-pepper-hover text-paper text-sm font-medium tracking-wide transition-colors rounded-none cursor-pointer text-center"
-          >
-            {HERO_DATA.primaryCta} ↗
-          </button>
+      <!-- 右下角：朱砂红查价主按钮与实名直拨入口 -->
+      <div class="lg:col-span-4 flex flex-col items-stretch lg:items-end">
+        <button
+          type="button"
+          data-open-inquiry
+          data-inquiry-item=""
+          class="px-8 py-4 bg-cinnabar hover:bg-cinnabar-hover text-paper text-sm font-medium tracking-[0.04em] transition-colors rounded-none cursor-pointer text-center"
+        >
+          {HERO_DATA.primaryCta}
+        </button>
 
+        <div class="mt-4 pt-4 border-t border-hairline-dark w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-2 text-xs text-paper/80">
+          <a href={sunBoss.phoneHref} class="hover:text-paper transition-colors tabular-nums">
+            大仓 {sunBoss.name} · {sunBoss.phoneDisplay}
+          </a>
+          <a href={wangBoss.phoneHref} class="hover:text-paper transition-colors tabular-nums">
+            门面 {wangBoss.name} · {wangBoss.phoneDisplay}
+          </a>
           <a
-            href={withBase('/categories/')}
-            class="px-5 py-3.5 border border-ink bg-paper hover:bg-ink hover:text-paper text-ink text-sm font-medium transition-colors rounded-none text-center"
+            href="#categories"
+            class="pt-1 text-paper/70 hover:text-paper transition-colors border-b border-hairline-dark pb-0.5"
           >
-            {HERO_DATA.secondaryCta} →
+            浏览六大主营品类 ↓
           </a>
         </div>
       </div>
-
-      <dl class="mt-8 pt-4 border-t border-rule divide-y divide-rule">
-        <div class="py-2.5 flex items-baseline justify-between gap-4 text-xs sm:text-[13px]">
-          <dt class="text-ink-muted shrink-0">东嘎门面</dt>
-          <dd class="text-ink text-right">{SITE_CONFIG.storefrontAddress}</dd>
-        </div>
-        <div class="py-2.5 flex items-baseline justify-between gap-4 text-xs sm:text-[13px]">
-          <dt class="text-ink-muted shrink-0">柳东大仓</dt>
-          <dd class="text-ink text-right">{SITE_CONFIG.warehouseAddress}</dd>
-        </div>
-        <div class="py-2.5 flex items-baseline justify-between gap-4 text-xs sm:text-[13px]">
-          <dt class="text-ink-muted shrink-0">对接专线</dt>
-          <dd class="font-mono text-ink text-right tabular-nums">
-            孙老板 {SITE_CONFIG.contacts[0].phoneDisplay} · 王老板 {SITE_CONFIG.contacts[1].phoneDisplay}
-          </dd>
-        </div>
-      </dl>
-    </div>
-
-    <!-- 右侧：真实仓库整墙堆头实拍图（直角无遮罩） -->
-    <div class="lg:col-span-7 flex flex-col bg-paper-alt border-t lg:border-t-0 border-rule">
-      <div class="relative flex-1 overflow-hidden">
-        <img
-          src={HERO_DATA.image}
-          alt={HERO_DATA.imageAlt}
-          width="1024"
-          height="766"
-          loading="eager"
-          decoding="async"
-          class="w-full h-[260px] sm:h-[380px] lg:h-full lg:min-h-[520px] object-cover block"
-        />
-      </div>
-      <div class="border-t border-rule px-4 sm:px-6 py-3 bg-paper flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs text-ink-muted">{SITE_CONFIG.serviceArea}</span>
-        <span class="font-mono text-[11px] tracking-wider text-ink tabular-nums">
-          {HERO_DATA.imageCaption}
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <!-- 底部 4 格真实核实指标带 -->
-  <div class="border-t border-ink bg-paper-alt">
-    <div class="max-w-[1440px] mx-auto grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-rule">
-      {
-        FACT_METRICS.map((m) => (
-          <div class="px-4 py-4 sm:px-6 sm:py-5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-[10px] text-pepper tabular-nums">{m.code}</span>
-              <span class="text-[11px] text-ink-muted">{m.label}</span>
-            </div>
-            <p class="mt-1.5 font-serif font-bold text-xl sm:text-2xl text-ink tabular-nums">{m.value}</p>
-            <p class="mt-1 text-xs text-ink-muted leading-snug">{m.detail}</p>
-          </div>
-        ))
-      }
     </div>
   </div>
 </section>

@@ -19,28 +19,30 @@ const breadcrumbJsonLd = {
   activeNav="about"
   extraJsonLd={[breadcrumbJsonLd]}
 >
-  <section class="border-b border-ink bg-paper-alt">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      <nav aria-label="面包屑导航" class="font-mono text-xs text-ink-muted flex items-center gap-2">
-        <a href={withBase('/')} class="hover:text-pepper">首页</a>
+  <section class="border-b border-hairline bg-paper-alt">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14">
+      <nav aria-label="面包屑导航" class="text-xs text-ink-muted flex items-center gap-2">
+        <a href={withBase('/')} class="hover:text-cinnabar transition-colors">首页</a>
         <span>/</span>
         <span class="text-ink">关于润美</span>
       </nav>
 
-      <h1 class="mt-4 font-serif font-bold text-3xl sm:text-4xl text-ink leading-tight">
+      <h1 class="mt-4 font-serif font-bold editorial-heading text-3xl sm:text-4xl text-ink leading-tight">
         扎根拉萨堆龙十二年，靠实仓现货和实在规矩做长期买卖
       </h1>
       <p class="mt-3 max-w-3xl text-sm sm:text-base text-ink-muted leading-relaxed">
         {SITE_CONFIG.storefrontTitle}（{SITE_CONFIG.tibetanName}）从东嘎农贸批发市场门面起步，一步步把仓储扩到柳东路三彪门窗 15 号 1200 平方米大仓。服务好拉萨餐饮门店、酒店食堂和各地市批发老客户，靠的是整车直发压低中间加价、常销大货不断档。
       </p>
 
-      <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 border-t border-l border-ink bg-paper">
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 border-t border-l border-hairline bg-paper">
         {
           FACT_METRICS.map((m) => (
-            <div class="border-r border-b border-ink p-4 sm:p-5">
-              <span class="font-mono text-[10px] text-pepper tabular-nums">{m.code}</span>
-              <p class="mt-1 font-serif font-bold text-xl sm:text-2xl text-ink tabular-nums">{m.value}</p>
-              <p class="mt-1 text-xs text-ink-muted">{m.label}</p>
+            <div class="border-r border-b border-hairline p-5 sm:p-6">
+              <p class="text-xs text-ink-muted">{m.label}</p>
+              <p class="mt-2 font-serif font-bold editorial-heading text-2xl sm:text-3xl text-ink tabular-nums">
+                {m.value}
+              </p>
+              <p class="mt-2 text-xs text-ink-muted leading-relaxed">{m.detail}</p>
             </div>
           ))
         }
@@ -49,20 +51,18 @@ const breadcrumbJsonLd = {
   </section>
 
   <!-- 双点实拍对照：东嘎门面 vs 柳东路 1200㎡ 大仓 -->
-  <section aria-label="门店与大仓实体点位对照" class="border-b border-ink bg-paper">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <div class="pb-5 border-b border-ink">
-        <p class="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
-          DUAL LOCATIONS / 前店后仓联动模式
-        </p>
-        <h2 class="mt-1.5 font-serif font-bold text-2xl sm:text-[1.875rem] text-ink">
+  <section aria-label="门店与大仓实体点位对照" class="border-b border-hairline bg-paper">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
+      <div class="pb-6 border-b border-hairline">
+        <p class="text-xs text-ink-muted tracking-wider">前店后仓联动模式</p>
+        <h2 class="mt-2 font-serif font-semibold editorial-heading text-2xl sm:text-[2rem] text-ink">
           门面看样提货 · 1200㎡ 大仓整车发运
         </h2>
       </div>
 
-      <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 border border-ink divide-y lg:divide-y-0 lg:divide-x divide-ink">
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 border border-hairline divide-y lg:divide-y-0 lg:divide-x divide-hairline">
         <article class="flex flex-col">
-          <div class="aspect-[4/3] bg-paper-alt border-b border-rule overflow-hidden">
+          <div class="aspect-[4/3] bg-paper-alt border-b border-hairline overflow-hidden group">
             <img
               src={SITE_CONFIG.storefrontImage}
               alt="堆龙润美调味品商行东嘎农贸批发市场 7-101 与 7-102 门面"
@@ -70,23 +70,25 @@ const breadcrumbJsonLd = {
               height="768"
               loading="lazy"
               decoding="async"
-              class="w-full h-full object-cover block"
+              class="w-full h-full object-cover block editorial-photo"
             />
           </div>
-          <div class="p-6 space-y-3">
+          <div class="p-6 sm:p-8 space-y-3">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-mono text-pepper">POINT 01 / 实体门面</span>
+              <span class="text-cinnabar">实体门面</span>
               <span class="font-mono text-ink-muted">7-101 · 7-102</span>
             </div>
-            <h3 class="font-serif font-bold text-xl text-ink">东嘎农贸批发市场 门面 7-101、7-102</h3>
+            <h3 class="font-serif font-semibold editorial-heading text-xl text-ink">
+              东嘎农贸批发市场 门面 7-101、7-102
+            </h3>
             <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
-              由王老板（<a href={SITE_CONFIG.contacts[1].phoneHref} class="font-mono text-ink underline underline-offset-4">{SITE_CONFIG.contacts[1].phoneDisplay}</a>）常驻对接。主责新品看样、新开餐馆配齐第一批调料清单、鲜粉/粉条/淀粉与鲜鸡蛋现场提货及市场周边补货。
+              由王老板（<a href={SITE_CONFIG.contacts[1].phoneHref} class="font-mono text-ink underline underline-offset-4 hover:text-cinnabar">{SITE_CONFIG.contacts[1].phoneDisplay}</a>）常驻对接。主责新品看样、新开餐馆配齐第一批调料清单、鲜粉/粉条/淀粉与鲜鸡蛋现场提货及市场周边补货。
             </p>
           </div>
         </article>
 
         <article class="flex flex-col">
-          <div class="aspect-[4/3] bg-paper-alt border-b border-rule overflow-hidden">
+          <div class="aspect-[4/3] bg-paper-alt border-b border-hairline overflow-hidden group">
             <img
               src={SITE_CONFIG.warehouse1200Image}
               alt="堆龙柳东路三彪门窗15号1200平方米大仓实景"
@@ -94,17 +96,19 @@ const breadcrumbJsonLd = {
               height="1024"
               loading="lazy"
               decoding="async"
-              class="w-full h-full object-cover block"
+              class="w-full h-full object-cover block editorial-photo"
             />
           </div>
-          <div class="p-6 space-y-3">
+          <div class="p-6 sm:p-8 space-y-3">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-mono text-pepper">POINT 02 / 1200㎡ 独立大仓</span>
+              <span class="text-cinnabar">1200㎡ 独立大仓</span>
               <span class="font-mono text-ink-muted">柳东路 15 号</span>
             </div>
-            <h3 class="font-serif font-bold text-xl text-ink">堆龙柳东路三彪门窗 15 号仓库</h3>
+            <h3 class="font-serif font-semibold editorial-heading text-xl text-ink">
+              堆龙柳东路三彪门窗 15 号仓库
+            </h3>
             <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
-              由孙老板（<a href={SITE_CONFIG.contacts[0].phoneHref} class="font-mono text-ink underline underline-offset-4">{SITE_CONFIG.contacts[0].phoneDisplay}</a>，微信 <span class="font-mono text-ink">{SITE_CONFIG.wechatId}</span>）常驻管理。面积 1200 平方米，承接厂家大挂车直发进仓、单位食堂大宗装车与拉萨各大物流发运备货。
+              由孙老板（<a href={SITE_CONFIG.contacts[0].phoneHref} class="font-mono text-ink underline underline-offset-4 hover:text-cinnabar">{SITE_CONFIG.contacts[0].phoneDisplay}</a>，微信 <span class="font-mono text-ink">{SITE_CONFIG.wechatId}</span>）常驻管理。面积 1200 平方米，承接厂家大挂车直发进仓、单位食堂大宗装车与拉萨各大物流发运备货。
             </p>
           </div>
         </article>
@@ -113,21 +117,21 @@ const breadcrumbJsonLd = {
   </section>
 
   <!-- 一线实名分工说明 -->
-  <section aria-label="双线实名对接说明" class="border-b border-ink bg-paper-alt">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-      <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-ink bg-paper">
+  <section aria-label="双线实名对接说明" class="border-b border-hairline bg-paper-alt">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-hairline bg-paper">
         {
           SITE_CONFIG.contacts.map((c) => (
-            <div class="border-r border-b border-ink p-6 sm:p-8 flex flex-col justify-between gap-4">
+            <div class="border-r border-b border-hairline p-6 sm:p-8 flex flex-col justify-between gap-4">
               <div>
-                <p class="font-mono text-xs text-pepper">{c.role} · {c.location}</p>
-                <h3 class="mt-2 font-serif font-bold text-2xl text-ink">{c.name}</h3>
+                <p class="text-xs text-cinnabar">{c.role} · {c.location}</p>
+                <h3 class="mt-2 font-serif font-semibold editorial-heading text-2xl text-ink">{c.name}</h3>
                 <p class="mt-3 text-xs sm:text-sm text-ink-muted leading-relaxed">{c.duty}</p>
               </div>
-              <div class="pt-4 border-t border-rule flex flex-wrap items-center justify-between gap-3">
+              <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
                 <a
                   href={c.phoneHref}
-                  class="px-4 py-2.5 bg-pepper hover:bg-pepper-hover text-paper font-mono text-xs sm:text-sm font-medium transition-colors rounded-none tabular-nums"
+                  class="px-5 py-2.5 bg-cinnabar hover:bg-cinnabar-hover text-paper font-mono text-xs sm:text-sm font-medium transition-colors rounded-none tabular-nums"
                 >
                   致电 {c.phoneDisplay}
                 </a>
@@ -135,7 +139,7 @@ const breadcrumbJsonLd = {
                   <button
                     type="button"
                     data-copy-wechat
-                    class="px-4 py-2.5 border border-ink bg-paper hover:bg-ink hover:text-paper text-xs font-medium text-ink transition-colors rounded-none cursor-pointer"
+                    class="px-5 py-2.5 border border-hairline bg-paper hover:bg-charcoal hover:text-paper text-xs font-medium text-ink transition-colors rounded-none cursor-pointer"
                   >
                     复制微信 {c.wechatId}
                   </button>
@@ -145,7 +149,7 @@ const breadcrumbJsonLd = {
           ))
         }
       </div>
-      <p class="copy-feedback hidden mt-3 text-xs font-mono text-pepper" role="status" aria-live="polite"></p>
+      <p class="copy-feedback hidden mt-3 text-xs font-mono text-cinnabar" role="status" aria-live="polite"></p>
     </div>
   </section>
 
